@@ -20,7 +20,6 @@
         body {
           font-family: 'Courier Prime', monospace;
           background-color: #0f0f11;
-          /* Gradiente radial para simular um foco de luz vindo de cima da mesa */
           background-image: radial-gradient(circle, #222228 0%, #0a0a0c 100%);
           display: flex;
           justify-content: center;
@@ -30,14 +29,13 @@
           color: #1a1a1a;
         }
 
-        /* Pasta de Arquivos Aberta (Dossiê Físico) */
         .case-folder-wrapper {
           display: flex;
           width: 100%;
           max-width: 1250px;
           height: 90vh;
           max-height: 850px;
-          background-color: #cbb08c; /* Cor de Pasta Manila antiga */
+          background-color: #cbb08c;
           box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), inset 0 0 40px rgba(0,0,0,0.15);
           border-radius: 6px;
           overflow: hidden;
@@ -45,7 +43,6 @@
           border: 4px solid #b89c75;
         }
 
-        /* Vinco Central da Pasta */
         .case-folder-wrapper::after {
           content: "";
           position: absolute;
@@ -57,14 +54,13 @@
           pointer-events: none;
         }
 
-        /* --- LADO ESQUERDO: Capa da Pasta de Arquivos --- */
         .folder-cover {
           width: 32%;
           padding: 40px 30px;
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          background-color: #d2b48c; /* Papel pardo ligeiramente mais claro */
+          background-color: #d2b48c;
           z-index: 2;
           box-shadow: inset -5px 0 15px rgba(0,0,0,0.05);
         }
@@ -74,7 +70,6 @@
           position: relative;
         }
 
-        /* Carimbo Retro Desgastado */
         .ink-stamp {
           border: 3px double #991b1b;
           color: #991b1b;
@@ -98,7 +93,6 @@
           padding-bottom: 15px;
         }
 
-        /* Foto de Registro Policial Fixada com Grampo */
         .mugshot-container {
           margin: 30px auto;
           background-color: #faf6ee;
@@ -110,7 +104,6 @@
           transform: rotate(2deg);
         }
 
-        /* Grampo de Metal no topo */
         .mugshot-container::before {
           content: "";
           position: absolute;
@@ -128,7 +121,6 @@
           width: 100%;
           height: 140px;
           background-color: #000;
-          /* Ilustração analógica vintage P&B */
           background-image: grayscale(100%) contrast(150%), url('https://img.freepik.com/vetores-premium/detetive-de-silhueta-no-escuro_1014166-51204.jpg?w=740');
           background-size: cover;
           background-position: center;
@@ -143,7 +135,6 @@
           letter-spacing: 1px;
         }
 
-        /* Ficha Datilografada Curta */
         .bureaucratic-fields {
           margin-bottom: 45px;
           display: flex;
@@ -164,7 +155,6 @@
           font-weight: bold;
         }
 
-        /* Botões de Ação Mecânicos */
         .action-container {
           display: flex;
           flex-direction: column;
@@ -201,10 +191,9 @@
           background-color: #fecaca;
         }
 
-        /* --- LADO DIREITO: Prontuário Datilografado --- */
         .dossier-paper {
           width: 68%;
-          background-color: #faf6ee; /* Cor de Papel Envelhecido Real */
+          background-color: #faf6ee;
           box-shadow: inset 10px 0 20px rgba(0,0,0,0.05);
           display: flex;
           flex-direction: column;
@@ -233,7 +222,6 @@
           margin-top: 6px;
         }
 
-        /* Led de Conexão no formato de Carimbo Sutil */
         .bureau-status {
           display: flex;
           align-items: center;
@@ -254,7 +242,6 @@
           color: #7f1d1d;
         }
 
-        /* Estados de Operação Policial */
         .status-online .status-dot {
           background-color: #15803d;
           box-shadow: 0 0 5px #15803d;
@@ -267,7 +254,6 @@
         .status-offline .status-dot { background-color: #991b1b; }
         .status-offline #connection-status { color: #991b1b; }
 
-        /* --- Campo de Digitação e Impressão de Linhas --- */
         .transcript-sheet {
           flex-grow: 1;
           overflow-y: auto;
@@ -277,11 +263,10 @@
           gap: 28px;
         }
 
-        /* Elemento Datilografado (Fita Preta de Máquina de Escrever) */
         .message {
           font-size: 0.9em;
           line-height: 1.6;
-          color: #1a1a1a; /* Tinta Preta Padrão */
+          color: #1a1a1a;
           max-width: 95%;
           position: relative;
         }
@@ -294,9 +279,8 @@
           color: #4a4a4a;
         }
 
-        /* O Detetive Escreve em Azul (Simulando tinta de Caneta sobre o Papel) */
         .user-message {
-          color: #1e3a8a; /* Tinta Azul de Esferográfica */
+          color: #1e3a8a;
           align-self: flex-end;
           text-align: right;
           border-right: 1.5px solid rgba(30, 58, 138, 0.15);
@@ -307,7 +291,6 @@
           color: #1d4ed8;
         }
 
-        /* Os Depoimentos surgem em Fita Datilografada Negra */
         .bot-message {
           align-self: flex-start;
           border-left: 1.5px solid rgba(0,0,0,0.1);
@@ -315,10 +298,9 @@
         }
 
         .bot-message strong {
-          color: #991b1b; /* Carimbo Carmim */
+          color: #991b1b;
         }
 
-        /* Notificação de Laboratório no meio da Folha */
         .status-message {
           align-self: center;
           font-size: 0.72rem;
@@ -345,7 +327,6 @@
           color: #991b1b !important;
         }
 
-        /* --- Formulário de Comando Policial --- */
         .typing-deck {
           border-top: 1px solid #dcd1be;
           padding-top: 25px;
@@ -397,7 +378,6 @@
           opacity: 0.2;
         }
 
-        /* --- Configurações de Formatação de Texto (Markdown) --- */
         .message span p {
           margin-bottom: 10px;
         }
@@ -406,7 +386,6 @@
           margin-bottom: 0;
         }
 
-        /* Negrito da Máquina de Escrever é uma Fita mais gasta e carregada */
         .message span strong {
           display: inline;
           font-weight: bold;
@@ -428,7 +407,6 @@
           margin-bottom: 4px;
         }
 
-        /* Box de Informações de Perícia */
         .message span pre {
           background-color: rgba(0, 0, 0, 0.03);
           border: 1px solid #dcd1be;
@@ -441,7 +419,6 @@
           font-size: 0.8em;
         }
 
-        /* --- Scrollbar Mecânica --- */
         .transcript-sheet::-webkit-scrollbar {
           width: 5px;
         }
@@ -532,7 +509,7 @@
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
     <script>
-        const URL_BACKEND = 'https://chatbot-back-end-y829.onrender.com';
+        const URL_BACKEND = 'https://dossie-back-end.onrender.com';
 
         document.addEventListener('DOMContentLoaded', () => {
             let socket = null;
@@ -548,7 +525,19 @@
 
             let userSessionId = null;
 
-            // Função para adicionar os dados datilografados na folha física
+            // Transcreve a saída Markdown de forma segura
+            function parseMarkdown(text) {
+                try {
+                    if (typeof marked !== 'undefined') {
+                        return typeof marked.parse === 'function' ? marked.parse(text) : marked(text);
+                    }
+                } catch (e) {
+                    console.error("Erro ao converter Markdown:", e);
+                }
+                return text;
+            }
+
+            // Escreve os registros na mesa de relatórios
             function addMessageToChat(sender, text, type = 'normal') {
                 const messageElement = document.createElement('div');
                 messageElement.classList.add('message');
@@ -567,7 +556,7 @@
                     messageElement.classList.add('error-text');
                     sender = 'REGISTRO DE FALHA // SISTEMA';
                 } else if (type === 'status') {
-                    messageElement.classList.add('SISTEMA // COMUNICADO');
+                    messageElement.classList.add('status-message');
                     sender = 'Registro de Entrada';
                 }
 
@@ -577,9 +566,8 @@
 
                 const textSpan = document.createElement('span');
                 
-                // Converte markdown mantendo o design cru e realista
                 if (type === 'normal') {
-                    textSpan.innerHTML = marked.parse(text);
+                    textSpan.innerHTML = parseMarkdown(text);
                 } else {
                     textSpan.textContent = text;
                 }
@@ -595,7 +583,7 @@
                 sendButton.disabled = !enabled;
             }
 
-            // Inicialização analógica (trancada)
+            // Inicialização do prontuário (trancada)
             setChatEnabled(false);
             connectionStatus.textContent = 'Prontuário Trancado';
             connectionBlock.className = 'bureau-status status-offline';
@@ -607,12 +595,27 @@
                 connectionStatus.textContent = 'Carregando Ficha...';
                 connectionBlock.className = 'bureau-status status-pending';
 
-                socket = io(URL_BACKEND);
+                // Usando a tática híbrida para o Render (Polling -> Websocket)
+                socket = io(URL_BACKEND, {
+                    transports: ['polling', 'websocket'],
+                    upgrade: true,
+                    reconnectionAttempts: 15,
+                    timeout: 45000 
+                });
 
                 socket.on('connect', () => {
-                    console.log('Conectado à Central de Homicídios. ID:', socket.id);
+                    console.log('Conectado com o servidor de investigações. ID:', socket.id);
                     connectionStatus.textContent = 'Arquivo Liberado';
                     connectionBlock.className = 'bureau-status status-online';
+                    
+                    // Limpa avisos padrões anteriores
+                    const avisos = chatBox.querySelectorAll('.status-message');
+                    avisos.forEach(aviso => {
+                        if (aviso.textContent.includes('Acesso franqueado') || aviso.textContent.includes('Selecione "Abrir Prontuário"')) {
+                            aviso.remove();
+                        }
+                    });
+
                     addMessageToChat('SISTEMA', 'Acesso franqueado. Início da escuta e análise das evidências.', 'status');
                     setChatEnabled(true);
                 });
@@ -636,6 +639,15 @@
 
                 socket.on('erro', (data) => {
                     addMessageToChat('ALERTA', data.erro, 'error');
+                });
+
+                // Só altera visualmente a tela se a conexão geral falhar totalmente (Polling + Websocket offline)
+                socket.on('connect_error', (error) => {
+                    console.warn('Informativo de conexão (Socket.IO):', error.message);
+                    if (!socket.connected) {
+                        connectionStatus.textContent = 'Lentidão no Banco';
+                        connectionBlock.className = 'bureau-status status-pending';
+                    }
                 });
             }
 
