@@ -3,13 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prontuário e Ficha Criminal — Polícia Civil</title>
+    <title>Painel de Investigação — Inteligência Civil</title>
     
-    <!-- Fonte Courier Prime para simular perfeitamente a Máquina de Escrever mecânica -->
+    <!-- Fonte Courier Prime para as transcrições técnicas -->
     <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 
     <style>
-        /* --- Configurações da Mesa de Interrogatório (Textura Escura) --- */
+        /* --- Variáveis de Estilo Off-White Premium --- */
+        :root {
+          --bg-main: #f5f2eb; /* Tom de areia caloroso */
+          --panel-bg: #fcfbf9; /* Marfim suave */
+          --panel-sidebar: #faf8f4; /* Off-white de contraste */
+          --panel-border: #e8e3d9; /* Divisórias sutis */
+          --text-primary: #232220; /* Grafite quente quase preto */
+          --text-secondary: #7a756c; /* Cinza médio quente */
+          --accent-red: #b91c1c; /* Vermelho carmesim editorial */
+          --accent-red-dim: #fef2f2;
+          --accent-blue: #2563eb;
+          --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+          --font-mono: 'Courier Prime', monospace;
+        }
+
         * {
           margin: 0;
           padding: 0;
@@ -18,335 +32,354 @@
         }
 
         body {
-          font-family: 'Courier Prime', monospace;
-          background-color: #0f0f11;
-          background-image: radial-gradient(circle, #222228 0%, #0a0a0c 100%);
+          font-family: var(--font-sans);
+          background-color: var(--bg-main);
+          color: var(--text-primary);
           display: flex;
           justify-content: center;
           align-items: center;
           min-height: 100vh;
-          padding: 20px;
-          color: #1a1a1a;
+          padding: 24px;
         }
 
+        /* --- Workspace Container --- */
         .case-folder-wrapper {
           display: flex;
           width: 100%;
-          max-width: 1250px;
-          height: 90vh;
+          max-width: 1280px;
+          height: 85vh;
           max-height: 850px;
-          background-color: #cbb08c;
-          box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), inset 0 0 40px rgba(0,0,0,0.15);
-          border-radius: 6px;
+          background-color: var(--panel-bg);
+          border: 1px solid var(--panel-border);
+          border-radius: 12px;
           overflow: hidden;
-          position: relative;
-          border: 4px solid #b89c75;
+          box-shadow: 0 15px 45px rgba(45, 42, 38, 0.08);
         }
 
-        .case-folder-wrapper::after {
-          content: "";
-          position: absolute;
-          left: 32%;
-          top: 0;
-          bottom: 0;
-          width: 8px;
-          background: linear-gradient(to right, rgba(0,0,0,0.15), rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.2) 100%);
-          pointer-events: none;
-        }
-
+        /* --- Barra Lateral (Minimalist Sidebar) --- */
         .folder-cover {
-          width: 32%;
-          padding: 40px 30px;
+          width: 30%;
+          min-width: 320px;
+          background: var(--panel-sidebar);
+          border-right: 1px solid var(--panel-border);
+          padding: 40px;
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          background-color: #d2b48c;
-          z-index: 2;
-          box-shadow: inset -5px 0 15px rgba(0,0,0,0.05);
         }
 
         .folder-title-block {
-          text-align: center;
-          position: relative;
+          margin-bottom: 24px;
         }
 
         .ink-stamp {
-          border: 3px double #991b1b;
-          color: #991b1b;
-          font-weight: bold;
-          font-size: 0.85rem;
-          padding: 4px 10px;
-          transform: rotate(-12deg);
-          display: inline-block;
-          margin-bottom: 30px;
-          letter-spacing: 2px;
-          opacity: 0.8;
+          font-family: var(--font-sans);
+          font-size: 0.65rem;
+          font-weight: 700;
+          letter-spacing: 2.5px;
+          color: var(--accent-red);
+          background-color: var(--accent-red-dim);
+          border: 1px solid rgba(185, 28, 28, 0.15);
+          padding: 5px 12px;
           border-radius: 4px;
+          display: inline-block;
+          margin-bottom: 20px;
+          text-transform: uppercase;
         }
 
         .folder-title-block h2 {
-          font-size: 1.15rem;
-          font-weight: 700;
-          letter-spacing: 1.5px;
-          color: #403222;
-          border-bottom: 2px solid #a38765;
-          padding-bottom: 15px;
+          font-family: var(--font-sans);
+          font-size: 1.05rem;
+          font-weight: 600;
+          letter-spacing: 0.5px;
+          color: var(--text-primary);
+          margin-top: 4px;
         }
 
+        /* Moldura de Foto Estilo Galeria */
         .mugshot-container {
-          margin: 30px auto;
-          background-color: #faf6ee;
-          padding: 10px 10px 25px 10px;
-          box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-          width: 170px;
-          border: 1px solid #c8bba6;
-          position: relative;
-          transform: rotate(2deg);
-        }
-
-        .mugshot-container::before {
-          content: "";
-          position: absolute;
-          top: -6px;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 35px;
-          height: 10px;
-          background-color: #8c8c94;
-          border-radius: 2px;
-          box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+          margin: 15px 0 30px 0;
+          background: #ffffff;
+          padding: 10px;
+          border-radius: 6px;
+          border: 1px solid var(--panel-border);
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
         }
 
         .mugshot-photo {
           width: 100%;
-          height: 140px;
-          background-color: #000;
-          background-image: grayscale(100%) contrast(150%), url('https://img.freepik.com/vetores-premium/detetive-de-silhueta-no-escuro_1014166-51204.jpg?w=740');
+          height: 150px;
+          border-radius: 3px;
+          background-image: grayscale(100%) contrast(105%), url('https://images.unsplash.com/photo-1509248961158-e54f6934749c?q=80&w=500&auto=format&fit=crop');
           background-size: cover;
           background-position: center;
+          opacity: 0.9;
         }
 
         .mugshot-id {
-          font-size: 0.75rem;
-          font-weight: bold;
+          font-family: var(--font-mono);
+          font-size: 0.65rem;
           text-align: center;
           margin-top: 10px;
-          color: #403222;
-          letter-spacing: 1px;
+          color: var(--text-secondary);
+          letter-spacing: 0.5px;
         }
 
+        /* Metadados */
         .bureaucratic-fields {
-          margin-bottom: 45px;
+          margin-bottom: auto;
           display: flex;
           flex-direction: column;
           gap: 12px;
         }
 
         .bureau-row {
-          font-size: 0.75rem;
-          color: #4c3d2f;
-          border-bottom: 1px dotted #b89c75;
-          padding-bottom: 6px;
+          font-family: var(--font-sans);
+          font-size: 0.72rem;
+          color: var(--text-secondary);
+          padding-bottom: 8px;
+          border-bottom: 1px solid #f0ece3;
           display: flex;
           justify-content: space-between;
+          letter-spacing: 0.3px;
         }
 
         .bureau-row span {
-          font-weight: bold;
+          color: var(--text-primary);
+          font-weight: 600;
         }
 
+        /* Botões de Comando */
         .action-container {
           display: flex;
           flex-direction: column;
-          gap: 10px;
+          gap: 8px;
+          margin-top: 30px;
         }
 
         .btn-stamp {
           width: 100%;
           padding: 12px;
-          font-family: 'Courier Prime', monospace;
-          font-size: 0.8rem;
-          font-weight: bold;
+          font-family: var(--font-sans);
+          font-size: 0.75rem;
+          font-weight: 600;
           text-transform: uppercase;
-          border: 1px solid #a38765;
-          background-color: #edd9bf;
-          color: #403222;
-          border-radius: 3px;
+          letter-spacing: 0.5px;
+          border: 1px solid var(--panel-border);
+          background-color: #ffffff;
+          color: var(--text-primary);
+          border-radius: 6px;
           cursor: pointer;
-          transition: background-color 0.2s ease;
-          box-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+          transition: all 0.2s ease;
         }
 
         .btn-stamp:hover {
-          background-color: #dfcaa8;
+          background-color: #f6f4ee;
+          border-color: #dcd7cb;
+        }
+
+        .btn-stamp:active {
+          transform: scale(0.98);
         }
 
         .btn-stamp.btn-red-ink {
-          background-color: #fee2e2;
-          border-color: #fca5a5;
-          color: #991b1b;
+          background-color: var(--accent-red-dim);
+          border-color: rgba(185, 28, 28, 0.2);
+          color: var(--accent-red);
         }
 
         .btn-stamp.btn-red-ink:hover {
           background-color: #fecaca;
+          border-color: rgba(185, 28, 28, 0.4);
         }
 
+        /* --- Área de Diálogo Principal --- */
         .dossier-paper {
-          width: 68%;
-          background-color: #faf6ee;
-          box-shadow: inset 10px 0 20px rgba(0,0,0,0.05);
+          width: 70%;
+          background-color: #ffffff;
           display: flex;
           flex-direction: column;
-          padding: 50px 50px 30px 50px;
+          padding: 40px 45px 30px 45px;
         }
 
         .paper-header {
-          border-bottom: 2px solid #dcd1be;
-          padding-bottom: 25px;
+          border-bottom: 1px solid var(--panel-border);
+          padding-bottom: 20px;
           display: flex;
           justify-content: space-between;
-          align-items: flex-end;
+          align-items: center;
         }
 
         .paper-title h1 {
-          font-size: 1.35rem;
-          font-weight: bold;
-          letter-spacing: 0.5px;
-          color: #1a1a1a;
+          font-family: var(--font-sans);
+          font-size: 1.15rem;
+          font-weight: 600;
+          color: var(--text-primary);
         }
 
         .paper-title .caption {
-          font-size: 0.72rem;
-          color: #6b6255;
-          text-transform: uppercase;
-          margin-top: 6px;
+          font-family: var(--font-sans);
+          font-size: 0.7rem;
+          color: var(--text-secondary);
+          margin-top: 4px;
+          letter-spacing: 0.3px;
         }
 
+        /* Status Conexão */
         .bureau-status {
           display: flex;
           align-items: center;
-          gap: 6px;
-          font-size: 0.75rem;
-          font-weight: bold;
+          gap: 8px;
+          font-family: var(--font-sans);
+          font-size: 0.7rem;
+          font-weight: 600;
           text-transform: uppercase;
+          letter-spacing: 0.5px;
         }
 
         .status-dot {
           width: 6px;
           height: 6px;
           border-radius: 50%;
-          background-color: #7f1d1d;
+          background-color: var(--accent-red);
         }
 
         #connection-status {
-          color: #7f1d1d;
+          color: var(--text-secondary);
         }
 
         .status-online .status-dot {
-          background-color: #15803d;
-          box-shadow: 0 0 5px #15803d;
+          background-color: #059669;
+          box-shadow: 0 0 6px rgba(5, 150, 105, 0.4);
         }
-        .status-online #connection-status { color: #15803d; }
+        .status-online #connection-status { color: #059669; }
 
-        .status-pending .status-dot { background-color: #b45309; }
-        .status-pending #connection-status { color: #b45309; }
+        .status-pending .status-dot { background-color: #d97706; }
+        .status-pending #connection-status { color: #d97706; }
 
-        .status-offline .status-dot { background-color: #991b1b; }
-        .status-offline #connection-status { color: #991b1b; }
+        .status-offline .status-dot { background-color: var(--accent-red); }
+        .status-offline #connection-status { color: var(--accent-red); }
 
+        /* --- Fluxo de Transcrição --- */
         .transcript-sheet {
           flex-grow: 1;
           overflow-y: auto;
           padding: 30px 0;
           display: flex;
           flex-direction: column;
-          gap: 28px;
+          gap: 24px;
         }
 
         .message {
-          font-size: 0.9em;
+          font-family: var(--font-mono);
+          font-size: 0.85rem;
           line-height: 1.6;
-          color: #1a1a1a;
-          max-width: 95%;
-          position: relative;
+          color: var(--text-primary);
+          max-width: 90%;
         }
 
-        .message strong {
-          font-size: 0.75rem;
-          display: block;
+        /* --- CORREÇÃO DE QUEBRA DE LINHA NO NEGRITO --- */
+        
+        /* 1. Regra para o cabeçalho/remetente (deve ser em bloco no topo da mensagem) */
+        .message > strong {
+          display: block !important;
+          font-family: var(--font-sans);
+          font-size: 0.7rem;
           margin-bottom: 6px;
-          letter-spacing: 1px;
-          color: #4a4a4a;
+          letter-spacing: 0.5px;
+          text-transform: uppercase;
+          color: var(--accent-red) !important;
+        }
+
+        /* Override específico do cabeçalho do usuário */
+        .user-message > strong {
+          color: var(--accent-blue) !important;
+        }
+
+        /* 2. Regra para os negritos de texto (Markdown) para mantê-los estritamente na linha */
+        .message span strong,
+        .message p strong,
+        .message strong:not(.message > strong) {
+          display: inline !important;
+          color: var(--accent-red) !important;
+          font-weight: 700;
+          font-family: inherit; /* Mantém a fonte mono do texto */
+          font-size: inherit;
+          text-transform: none;
+          letter-spacing: inherit;
         }
 
         .user-message {
-          color: #1e3a8a;
           align-self: flex-end;
           text-align: right;
-          border-right: 1.5px solid rgba(30, 58, 138, 0.15);
-          padding-right: 15px;
-        }
-
-        .user-message strong {
-          color: #1d4ed8;
+          border-right: 1.5px solid rgba(37, 99, 235, 0.3);
+          padding-right: 16px;
         }
 
         .bot-message {
           align-self: flex-start;
-          border-left: 1.5px solid rgba(0,0,0,0.1);
-          padding-left: 20px;
-        }
-
-        .bot-message strong {
-          color: #991b1b;
+          border-left: 1.5px solid var(--panel-border);
+          padding-left: 16px;
         }
 
         .status-message {
           align-self: center;
-          font-size: 0.72rem;
-          color: #6b6255;
+          font-family: var(--font-sans);
+          font-size: 0.68rem;
+          color: var(--text-secondary);
           text-align: center;
-          width: 90%;
-          padding: 8px 0;
-          border-top: 1px dashed #dcd1be;
-          border-bottom: 1px dashed #dcd1be;
+          width: 85%;
+          padding: 10px 0;
+          border-top: 1px solid var(--panel-border);
+          border-bottom: 1px solid var(--panel-border);
           text-transform: uppercase;
+          letter-spacing: 0.8px;
         }
 
         .status-message strong {
-          display: inline;
-          color: #8c8375;
+          display: inline !important;
+          color: var(--text-secondary) !important;
           margin-right: 4px;
         }
 
         .error-text {
-          color: #991b1b !important;
+          color: var(--accent-red) !important;
         }
 
         .error-text strong {
-          color: #991b1b !important;
+          color: var(--accent-red) !important;
         }
 
+        /* --- Entrada de Mensagens --- */
         .typing-deck {
-          border-top: 1px solid #dcd1be;
-          padding-top: 25px;
+          border-top: 1px solid var(--panel-border);
+          padding-top: 20px;
         }
 
         .typewriter-key-row {
           display: flex;
           align-items: center;
-          border-bottom: 1px solid #9c9282;
+          background-color: #faf9f6;
+          border: 1px solid var(--panel-border);
+          border-radius: 6px;
+          padding: 6px 16px;
+          transition: all 0.2s ease;
+        }
+
+        .typewriter-key-row:focus-within {
+          border-color: #cbd5e1;
+          background-color: #ffffff;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.02);
         }
 
         #message-input {
           flex-grow: 1;
           background-color: transparent;
-          color: #1a1a1a;
+          color: var(--text-primary);
           border: none;
-          padding: 15px 0;
-          font-size: 0.95em;
-          font-family: 'Courier Prime', monospace;
-          font-weight: bold;
+          padding: 10px 0;
+          font-size: 0.88rem;
+          font-family: var(--font-sans);
         }
 
         #message-input:focus {
@@ -360,17 +393,17 @@
 
         #send-button {
           background-color: transparent;
-          color: #6b6255;
+          color: var(--text-secondary);
           border: none;
           cursor: pointer;
           transition: color 0.2s ease;
-          padding: 10px;
+          padding: 6px;
           display: flex;
           align-items: center;
         }
 
         #send-button:hover:not(:disabled) {
-          color: #1a1a1a;
+          color: var(--text-primary);
         }
 
         #send-button:disabled {
@@ -379,48 +412,51 @@
         }
 
         .message span p {
-          margin-bottom: 10px;
+          margin-bottom: 8px;
         }
 
         .message span p:last-child {
           margin-bottom: 0;
         }
 
-        .message span strong {
-          display: inline;
-          font-weight: bold;
-          text-decoration: underline;
-        }
-
         .message span em {
           font-style: italic;
-          color: #4a433a;
+          color: var(--text-secondary);
         }
 
-        .message span ul, 
-        .message span ol {
-          margin-left: 20px;
-          margin-bottom: 10px;
+        /* Botões de Escolha Rápidas */
+        .choice-row {
+          display: flex;
+          gap: 12px;
+          margin-top: 16px;
+          justify-content: flex-start;
+          width: 100%;
         }
 
-        .message span li {
-          margin-bottom: 4px;
+        .choice-btn {
+          flex: 1;
+          max-width: 220px;
+          font-family: var(--font-sans);
+          font-size: 0.72rem;
+          font-weight: 600;
+          padding: 10px;
+          text-align: center;
+          border: 1px solid rgba(185, 28, 28, 0.2);
+          background-color: var(--accent-red-dim);
+          color: var(--accent-red);
+          border-radius: 6px;
+          transition: all 0.2s ease;
         }
 
-        .message span pre {
-          background-color: rgba(0, 0, 0, 0.03);
-          border: 1px solid #dcd1be;
-          color: #333;
-          padding: 12px;
-          border-radius: 2px;
-          overflow-x: auto;
-          margin: 12px 0;
-          font-family: 'Courier Prime', monospace;
-          font-size: 0.8em;
+        .choice-btn:hover {
+          background-color: #fee2e2;
+          border-color: var(--accent-red);
+          cursor: pointer;
         }
 
+        /* Scrollbar Personalizada */
         .transcript-sheet::-webkit-scrollbar {
-          width: 5px;
+          width: 4px;
         }
 
         .transcript-sheet::-webkit-scrollbar-track {
@@ -428,45 +464,45 @@
         }
 
         .transcript-sheet::-webkit-scrollbar-thumb {
-          background: rgba(0, 0, 0, 0.08);
+          background: #e2ded5;
           border-radius: 2px;
         }
 
         .transcript-sheet::-webkit-scrollbar-thumb:hover {
-          background: #991b1b;
+          background: var(--accent-red);
         }
     </style>
 </head>
 <body>
     <div class="case-folder-wrapper">
         
-        <!-- Lado Esquerdo: Pasta de Arquivos / Detalhes de Cadastro -->
+        <!-- Lado Esquerdo: Navegação de Inquérito -->
         <aside class="folder-cover">
             <div class="folder-title-block">
-                <span class="ink-stamp">CONFIDENCIAL</span>
-                <h2>SISTEMA DE ARQUIVOS</h2>
+                <span class="ink-stamp">SISTEMA RESTRITO</span>
+                <h2>ARQUIVOS CRIMINAIS</h2>
             </div>
 
-            <!-- Mugshot do Caso -->
+            <!-- Moldura Retrato -->
             <div class="mugshot-container">
                 <div class="mugshot-photo"></div>
-                <div class="mugshot-id">REGISTRO DE INQUÉRITO</div>
+                <div class="mugshot-id">MUGSHOT // ID: 884-21</div>
             </div>
 
-            <!-- Dados datilografados no envelope -->
+            <!-- Atributos -->
             <div class="bureaucratic-fields">
                 <div class="bureau-row">
-                    STATUS: <span style="color:#991b1b">INQUÉRITO ATIVO</span>
+                    SITUAÇÃO: <span style="color: var(--accent-red)">EM INVESTIGAÇÃO</span>
                 </div>
                 <div class="bureau-row">
-                    DIVISÃO: <span>HOMICÍDIOS FEDERAIS</span>
+                    DIVISÃO: <span>HOMICÍDIOS E INQUÉRITOS</span>
                 </div>
                 <div class="bureau-row">
-                    ACESSO: <span style="text-decoration: underline;">ALTAMENTE RESTRITO</span>
+                    CLASSIFICAÇÃO: <span>SIGILOSO</span>
                 </div>
             </div>
 
-            <!-- Botões de Operação -->
+            <!-- Ações -->
             <div class="action-container">
                 <button id="iniciarBtn" class="btn-stamp">Abrir Prontuário</button>
                 <button id="limparBtn" class="btn-stamp">Limpar Relatório</button>
@@ -474,29 +510,29 @@
             </div>
         </aside>
 
-        <!-- Lado Direito: Papel Timbrado / Transcrições Datilografadas -->
+        <!-- Lado Direito: Tela de Transcrições -->
         <main class="dossier-paper">
             <header class="paper-header">
                 <div class="paper-title">
                     <h1>RECONSTITUIÇÃO DOS FATOS</h1>
-                    <div class="caption">Depoimentos Coletados e Análise de Evidências</div>
+                    <div class="caption">Análise contínua das declarações coletadas</div>
                 </div>
                 <div class="bureau-status status-offline">
                     <span class="status-dot"></span>
-                    <span id="connection-status">Prontuário Trancado</span>
+                    <span id="connection-status">Sessão Bloqueada</span>
                 </div>
             </header>
 
-            <!-- Folha de Transcrição Contínua -->
+            <!-- Registros das Mensagens -->
             <div id="chat-box" class="transcript-sheet">
-                <!-- Linhas e análises aparecerão sequencialmente aqui -->
+                <!-- Inseridos via Javascript -->
             </div>
 
-            <!-- Entrada de dados por Teclado Mecânico -->
+            <!-- Caixa de Digitação -->
             <footer class="typing-deck">
                 <div class="typewriter-key-row">
-                    <input type="text" id="message-input" placeholder="Datilografe uma pergunta ou pressione o suspeito...">
-                    <button id="send-button" aria-label="Enviar comando">
+                    <input type="text" id="message-input" placeholder="Aguardando liberação do prontuário ou seleção..." disabled>
+                    <button id="send-button" aria-label="Enviar comando" disabled>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
                     </button>
                 </div>
@@ -504,7 +540,7 @@
         </main>
     </div>
 
-    <!-- Dependências e Conectividade -->
+    <!-- Bibliotecas e Javascript de Integração -->
     <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
@@ -513,6 +549,8 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             let socket = null;
+            let userSessionId = localStorage.getItem('crime_session_id') || null;
+            let caseChosen = false; 
 
             const chatBox = document.getElementById('chat-box');
             const messageInput = document.getElementById('message-input');
@@ -522,8 +560,6 @@
             const iniciarBtn = document.getElementById('iniciarBtn');
             const encerrarBtn = document.getElementById('encerrarBtn');
             const limparBtn = document.getElementById('limparBtn');
-
-            let userSessionId = null;
 
             // Transcreve a saída Markdown de forma segura
             function parseMarkdown(text) {
@@ -574,28 +610,78 @@
                 
                 messageElement.appendChild(textSpan);
 
+                // Injeta os botões de escolha caso seja a mensagem de boas-vindas inicial do bot
+                if (sender.toLowerCase() === 'transcrição datilografada' && !caseChosen) {
+                    const choiceRow = document.createElement('div');
+                    choiceRow.className = 'choice-row';
+
+                    const btnReal = document.createElement('button');
+                    btnReal.className = 'choice-btn';
+                    btnReal.innerHTML = '📁 Caso Real Histórico';
+                    btnReal.onclick = () => selectCaseOption('Quero investigar um caso real histórico');
+
+                    const btnFicticio = document.createElement('button');
+                    btnFicticio.className = 'choice-btn';
+                    btnFicticio.innerHTML = '🎲 Caso Fictício';
+                    btnFicticio.onclick = () => selectCaseOption('Quero criar um novo caso fictício aleatório');
+
+                    choiceRow.appendChild(btnReal);
+                    choiceRow.appendChild(btnFicticio);
+                    messageElement.appendChild(choiceRow);
+                }
+
                 chatBox.appendChild(messageElement);
                 chatBox.scrollTop = chatBox.scrollHeight;
             }
 
+            // Ativa ou desativa a digitação de forma rígida
             function setChatEnabled(enabled) {
-                messageInput.disabled = !enabled;
-                sendButton.disabled = !enabled;
+                if (enabled && caseChosen) {
+                    messageInput.disabled = false;
+                    sendButton.disabled = false;
+                    messageInput.placeholder = "Escreva uma instrução ou pergunta ao suspeito...";
+                } else {
+                    messageInput.disabled = true;
+                    sendButton.disabled = true;
+                    if (!caseChosen && socket && socket.connected) {
+                        messageInput.placeholder = "Escolha um dos métodos de inquérito acima...";
+                    } else {
+                        messageInput.placeholder = "Aguardando liberação do prontuário...";
+                    }
+                }
             }
 
-            // Inicialização do prontuário (trancada)
+            // Envia a opção do usuário ao clicar em um dos botões
+            function selectCaseOption(optionText) {
+                caseChosen = true;
+                setChatEnabled(true);
+
+                // Desativa os botões após a escolha para impedir duplo clique
+                const choiceRows = document.querySelectorAll('.choice-row');
+                choiceRows.forEach(row => row.remove());
+
+                addMessageToChat('user', optionText);
+
+                if (socket && socket.connected) {
+                    socket.emit('enviar_mensagem', { 
+                        mensagem: optionText,
+                        session_id: userSessionId
+                    });
+                }
+            }
+
+            // Inicialização do prontuário (bloqueado)
             setChatEnabled(false);
-            connectionStatus.textContent = 'Prontuário Trancado';
+            connectionStatus.textContent = 'Sessão Bloqueada';
             connectionBlock.className = 'bureau-status status-offline';
-            addMessageToChat('SISTEMA', 'Selecione "Abrir Prontuário" para ter acesso aos relatórios criminais.', 'status');
+            addMessageToChat('SISTEMA', 'Selecione "Abrir Prontuário" no menu esquerdo para iniciar.', 'status');
 
             function iniciarConversa() {
                 if (socket && socket.connected) return;
 
-                connectionStatus.textContent = 'Carregando Ficha...';
+                connectionStatus.textContent = 'Acessando Banco...';
                 connectionBlock.className = 'bureau-status status-pending';
 
-                // Usando a tática híbrida para o Render (Polling -> Websocket)
                 socket = io(URL_BACKEND, {
                     transports: ['polling', 'websocket'],
                     upgrade: true,
@@ -604,11 +690,11 @@
                 });
 
                 socket.on('connect', () => {
-                    console.log('Conectado com o servidor de investigações. ID:', socket.id);
-                    connectionStatus.textContent = 'Arquivo Liberado';
+                    console.log('Painel de investigações estabelecido. ID:', socket.id);
+                    connectionStatus.textContent = 'Canal Aberto';
                     connectionBlock.className = 'bureau-status status-online';
                     
-                    // Limpa avisos padrões anteriores
+                    // Remove avisos anteriores
                     const avisos = chatBox.querySelectorAll('.status-message');
                     avisos.forEach(aviso => {
                         if (aviso.textContent.includes('Acesso franqueado') || aviso.textContent.includes('Selecione "Abrir Prontuário"')) {
@@ -616,20 +702,21 @@
                         }
                     });
 
-                    addMessageToChat('SISTEMA', 'Acesso franqueado. Início da escuta e análise das evidências.', 'status');
-                    setChatEnabled(true);
+                    addMessageToChat('SISTEMA', 'Canal estabelecido. Prontuário disponível para visualização.', 'status');
+                    setChatEnabled(false); // Mantém bloqueado até a IA responder com as opções
                 });
 
                 socket.on('disconnect', () => {
-                    connectionStatus.textContent = 'Prontuário Trancado';
+                    connectionStatus.textContent = 'Canal Fechado';
                     connectionBlock.className = 'bureau-status status-offline';
-                    addMessageToChat('SISTEMA', 'Comunicação interrompida com o arquivo de casos.', 'status');
+                    addMessageToChat('SISTEMA', 'Conexão encerrada com a central de segurança.', 'status');
                     setChatEnabled(false);
                 });
 
                 socket.on('status_conexao', (data) => {
                     if (data.session_id) {
                         userSessionId = data.session_id;
+                        localStorage.setItem('crime_session_id', userSessionId);
                     }
                 });
 
@@ -641,11 +728,10 @@
                     addMessageToChat('ALERTA', data.erro, 'error');
                 });
 
-                // Só altera visualmente a tela se a conexão geral falhar totalmente (Polling + Websocket offline)
                 socket.on('connect_error', (error) => {
                     console.warn('Informativo de conexão (Socket.IO):', error.message);
                     if (!socket.connected) {
-                        connectionStatus.textContent = 'Lentidão no Banco';
+                        connectionStatus.textContent = 'Aguardando Servidor';
                         connectionBlock.className = 'bureau-status status-pending';
                     }
                 });
@@ -655,26 +741,33 @@
                 if (socket && socket.connected) {
                     socket.disconnect();
                     setChatEnabled(false);
-                    addMessageToChat('SISTEMA', 'Caso temporariamente trancado e arquivado nos escaninhos.', 'status');
+                    addMessageToChat('SISTEMA', 'Inquérito arquivado e trancado.', 'status');
                 }
             }
 
             function limparTela() {
                 chatBox.innerHTML = '';
-                addMessageToChat('SISTEMA', 'Histórico e prontuário removidos da mesa de trabalho.', 'status');
+                caseChosen = false;
+                localStorage.removeItem('crime_session_id');
+                userSessionId = null;
+                addMessageToChat('SISTEMA', 'Terminal de inquérito limpo.', 'status');
+                setChatEnabled(false);
             }
 
             function sendMessageToServer() {
                 const messageText = messageInput.value.trim();
-                if (messageText === '') return;
+                if (messageText === '' || !caseChosen) return;
 
                 if (socket && socket.connected) {
                     addMessageToChat('user', messageText);
-                    socket.emit('enviar_mensagem', { mensagem: messageText });
+                    socket.emit('enviar_mensagem', { 
+                        mensagem: messageText,
+                        session_id: userSessionId
+                    });
                     messageInput.value = '';
                     messageInput.focus();
                 } else {
-                    addMessageToChat('ALERTA', 'Sem conexão estável de rádio com os arquivos policiais.', 'error');
+                    addMessageToChat('ALERTA', 'Sem canal de transmissão com os arquivos policiais.', 'error');
                 }
             }
 
