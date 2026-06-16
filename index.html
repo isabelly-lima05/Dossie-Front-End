@@ -869,10 +869,16 @@
                 accent: "#d97706", /* Ouro Âmbar */
                 glow: "rgba(217, 119, 6, 0.1)",
                 aura: "radial-gradient(circle at 50% -20%, rgba(217, 119, 6, 0.15), transparent 75%)"
+            },
+            "entretenimento": {
+                label: "Entretenimento e Cultura Pop",
+                accent: "#f43f5e", /* Rose Gold / Pink Velvet */
+                glow: "rgba(244, 63, 94, 0.1)",
+                aura: "radial-gradient(circle at 50% -20%, rgba(244, 63, 94, 0.15), transparent 75%)"
             }
         };
 
-        // Base de Dados Completa dos 50 Bots do Polaris
+        // Base de Dados Completa dos 60 Bots do Polaris
         const BOTS_DATABASE = [
             // HUMANAS
             { id: "crononauta", nome: "Crononauta: História Viva", desc: "Viaje no tempo e dialogue diretamente na primeira pessoa com grandes líderes do passado histórico.", cat: "humanas" },
@@ -931,8 +937,20 @@
             { id: "destruidor_procrastinacao", nome: "Xerife do Foco", desc: "Divida tarefas longas em micrometas de 15 minutos de ação operacional.", cat: "comunicacao" },
             { id: "orador_palco", nome: "Orquestração de Palco", desc: "Técnicas de entonação vocal, pausas de impacto e postura cênica para apresentações.", cat: "comunicacao" },
             { id: "leitor_dinamico", nome: "Leitor Dinâmico", desc: "Acelere o processamento de leitura controlando a subvocalização de páginas de livros.", cat: "comunicacao" },
-            { id: "tradutor_cultural", nome: "Etiqueta Cultural", desc: "Aprenda gírias locais e regras não-verbais de conduta de negócios em diversos países.", cat: "comunicacao" },
-            { id: "designer_habitos", nome: "Designer de Hábitos", desc: "Planeje novas rotinas reduzindo o atrito do cérebro para tarefas de alta disciplina.", cat: "comunicacao" }
+            { id: "tradutor_cultural", nome: "Etiqueta Cultural", desc: "Evite gafes de viagens de turismo ou negócios aprendendo expressões informais e etiquetas não-verbais.", cat: "comunicacao" },
+            { id: "designer_habitos", nome: "Designer de Hábitos", desc: "Planeje novas rotinas reduzindo o atrito do cérebro para tarefas de alta disciplina.", cat: "comunicacao" },
+
+            // ENTRETENIMENTO (NOVA CATEGORIA)
+            { id: "curador_cinematografico", nome: "Cinematerapeuta", desc: "Seja diagnosticado emocionalmente e receba indicações cinematográficas de cura profunda.", cat: "entretenimento" },
+            { id: "critico_literario", nome: "Sábio da Biblioteca", desc: "Debata de forma profunda a filosofia, os simbolismos e os enredos de livros e autores clássicos.", cat: "entretenimento" },
+            { id: "sensei_otaku", nome: "Sensei Otaku", desc: "Disseque o lore, a cultura xintoísta e as técnicas estéticas por trás de grandes animes e mangás.", cat: "entretenimento" },
+            { id: "showrunner", nome: "Especialista em Shows", desc: "Explore a engenharia acústica de palco, setlists e a história de grandes shows e festivais.", cat: "entretenimento" },
+            { id: "ludologo", nome: "Game Designer", desc: "Analise a engenharia de jogabilidade, o level design e as mecânicas de grandes clássicos dos games.", cat: "entretenimento" },
+            { id: "arqueologo_tv", nome: "Coveiro de Séries", desc: "Resgate e debata fofocas e roteiros de obras de TV canceladas precocemente.", cat: "entretenimento" },
+            { id: "cineasta_indie", nome: "Diretor de Cinema", desc: "Esboce ideias visuais de roteiro, storyboard e tom de direção para o seu próprio projeto de filme.", cat: "entretenimento" },
+            { id: "historiador_musica", nome: "Muzik", desc: "Aprofunde-se na mixagem de estúdio, engenharia de som e história de álbuns de vinil lendários.", cat: "entretenimento" },
+            { id: "showman", nome: "Mestre da Comédia", desc: "Aprenda a neurobiologia da piada, o timing e as estruturas lógicas da escrita humorística.", cat: "entretenimento" },
+            { id: "especialista_comics", nome: "Colecionador de HQs", desc: "Aprecie a nona arte dissecando enquadramentos de páginas duplas e enredos de graphic novels.", cat: "entretenimento" }
         ];
 
         let socket = null;
@@ -951,7 +969,6 @@
                 body.classList.add("light-theme");
                 themeIcon.setAttribute("data-lucide", "moon");
             }
-            // Recria os ícones do Lucide para refletir a troca
             lucide.createIcons();
         }
 
