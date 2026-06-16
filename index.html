@@ -3,785 +3,1227 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel de Investigação — Inteligência Civil</title>
+    <title>Polaris — Inteligência Conversacional de Luxo</title>
     
-    <!-- Fonte Courier Prime para as transcrições técnicas -->
-    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Inter para interface moderna e Playfair Display para o toque de alta costura / editorial -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 
     <style>
-        /* --- Variáveis de Estilo Off-White Premium --- */
+        /* --- Tema Escuro Polaris (Midnight Velvet) — Padrão --- */
         :root {
-          --bg-main: #f5f2eb; /* Tom de areia caloroso */
-          --panel-bg: #fcfbf9; /* Marfim suave */
-          --panel-sidebar: #faf8f4; /* Off-white de contraste */
-          --panel-border: #e8e3d9; /* Divisórias sutis */
-          --text-primary: #232220; /* Grafite quente quase preto */
-          --text-secondary: #7a756c; /* Cinza médio quente */
-          --accent-red: #b91c1c; /* Vermelho carmesim editorial */
-          --accent-red-dim: #fef2f2;
-          --accent-blue: #2563eb;
-          --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-          --font-mono: 'Courier Prime', monospace;
+            --bg-base: #0b0f19; 
+            --bg-card: #121824; 
+            --border-color: rgba(197, 168, 128, 0.12); 
+            --border-hover: rgba(197, 168, 128, 0.4);
+            --text-primary: #f4f2ee; 
+            --text-secondary: #94a3b8; 
+            
+            --gold-accent: #c5a880; 
+            --gold-glow: rgba(197, 168, 128, 0.06);
+            --polaris-aura: radial-gradient(circle at 50% -20%, rgba(197, 168, 128, 0.15), transparent 70%);
+
+            --font-sans: 'Inter', -apple-system, sans-serif;
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-mono: 'Fira Code', monospace;
+            
+            --shadow-premium: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+            --transition-luxury: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- Classe para Tema Claro (Alabaster Ivory) --- */
+        body.light-theme {
+            --bg-base: #faf9f6; 
+            --bg-card: #ffffff; 
+            --border-color: rgba(109, 100, 85, 0.12); 
+            --border-hover: rgba(109, 100, 85, 0.4);
+            --text-primary: #1c1b19; 
+            --text-secondary: #64748b; 
+            
+            --gold-accent: #8c7355; 
+            --gold-glow: rgba(140, 115, 85, 0.06);
+            --polaris-aura: radial-gradient(circle at 50% -20%, rgba(140, 115, 85, 0.1), transparent 70%);
+            --shadow-premium: 0 20px 40px -15px rgba(28, 27, 25, 0.08);
         }
 
         * {
-          margin: 0;
-          padding: 0;
-          box-sizing: border-box;
-          -webkit-font-smoothing: antialiased;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
         }
 
         body {
-          font-family: var(--font-sans);
-          background-color: var(--bg-main);
-          color: var(--text-primary);
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          min-height: 100vh;
-          padding: 24px;
+            font-family: var(--font-sans);
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: var(--polaris-aura);
+            background-attachment: fixed;
+            transition: var(--transition-luxury);
         }
 
-        /* --- Workspace Container --- */
-        .case-folder-wrapper {
-          display: flex;
-          width: 100%;
-          max-width: 1280px;
-          height: 85vh;
-          max-height: 850px;
-          background-color: var(--panel-bg);
-          border: 1px solid var(--panel-border);
-          border-radius: 12px;
-          overflow: hidden;
-          box-shadow: 0 15px 45px rgba(45, 42, 38, 0.08);
+        /* Scrollbar Premium */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(197, 168, 128, 0.2);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-accent);
         }
 
-        /* --- Barra Lateral (Minimalist Sidebar) --- */
-        .folder-cover {
-          width: 30%;
-          min-width: 320px;
-          background: var(--panel-sidebar);
-          border-right: 1px solid var(--panel-border);
-          padding: 40px;
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
+        /* --- Cabeçalho de Luxo --- */
+        header.polaris-header {
+            padding: 40px 60px;
+            max-width: 1600px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            background-color: rgba(11, 15, 25, 0.2);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 10;
+            transition: var(--transition-luxury);
         }
 
-        .folder-title-block {
-          margin-bottom: 24px;
+        body.light-theme header.polaris-header {
+            background-color: rgba(250, 249, 246, 0.4);
         }
 
-        .ink-stamp {
-          font-family: var(--font-sans);
-          font-size: 0.65rem;
-          font-weight: 700;
-          letter-spacing: 2.5px;
-          color: var(--accent-red);
-          background-color: var(--accent-red-dim);
-          border: 1px solid rgba(185, 28, 28, 0.15);
-          padding: 5px 12px;
-          border-radius: 4px;
-          display: inline-block;
-          margin-bottom: 20px;
-          text-transform: uppercase;
+        .brand-logo {
+            cursor: pointer;
         }
 
-        .folder-title-block h2 {
-          font-family: var(--font-sans);
-          font-size: 1.05rem;
-          font-weight: 600;
-          letter-spacing: 0.5px;
-          color: var(--text-primary);
-          margin-top: 4px;
+        .brand-logo h1 {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+            transition: var(--transition-luxury);
         }
 
-        /* Moldura de Foto Estilo Galeria */
-        .mugshot-container {
-          margin: 15px 0 30px 0;
-          background: #ffffff;
-          padding: 10px;
-          border-radius: 6px;
-          border: 1px solid var(--panel-border);
-          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        .brand-logo h1 span.gold-dot {
+            color: var(--gold-accent);
         }
 
-        .mugshot-photo {
-          width: 100%;
-          height: 150px;
-          border-radius: 3px;
-          background-image: grayscale(100%) contrast(105%), url('https://images.unsplash.com/photo-1509248961158-e54f6934749c?q=80&w=500&auto=format&fit=crop');
-          background-size: cover;
-          background-position: center;
-          opacity: 0.9;
+        .brand-logo span.tagline {
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--gold-accent);
+            display: block;
+            margin-top: 2px;
         }
 
-        .mugshot-id {
-          font-family: var(--font-mono);
-          font-size: 0.65rem;
-          text-align: center;
-          margin-top: 10px;
-          color: var(--text-secondary);
-          letter-spacing: 0.5px;
+        /* Área de Ações do Header (Status + Tema) */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
         }
 
-        /* Metadados */
-        .bureaucratic-fields {
-          margin-bottom: auto;
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
+        /* Botão Alternador de Tema */
+        .theme-toggle-btn {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-luxury);
         }
 
-        .bureau-row {
-          font-family: var(--font-sans);
-          font-size: 0.72rem;
-          color: var(--text-secondary);
-          padding-bottom: 8px;
-          border-bottom: 1px solid #f0ece3;
-          display: flex;
-          justify-content: space-between;
-          letter-spacing: 0.3px;
+        .theme-toggle-btn:hover {
+            border-color: var(--gold-accent);
+            background-color: rgba(197, 168, 128, 0.05);
+            transform: scale(1.05);
         }
 
-        .bureau-row span {
-          color: var(--text-primary);
-          font-weight: 600;
+        .connection-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            padding: 8px 18px;
+            border-radius: 40px;
+            border: 1px solid var(--border-color);
+            background-color: rgba(18, 24, 36, 0.5);
+            transition: var(--transition-luxury);
         }
 
-        /* Botões de Comando */
-        .action-container {
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
-          margin-top: 30px;
-        }
-
-        .btn-stamp {
-          width: 100%;
-          padding: 12px;
-          font-family: var(--font-sans);
-          font-size: 0.75rem;
-          font-weight: 600;
-          text-transform: uppercase;
-          letter-spacing: 0.5px;
-          border: 1px solid var(--panel-border);
-          background-color: #ffffff;
-          color: var(--text-primary);
-          border-radius: 6px;
-          cursor: pointer;
-          transition: all 0.2s ease;
-        }
-
-        .btn-stamp:hover {
-          background-color: #f6f4ee;
-          border-color: #dcd7cb;
-        }
-
-        .btn-stamp:active {
-          transform: scale(0.98);
-        }
-
-        .btn-stamp.btn-red-ink {
-          background-color: var(--accent-red-dim);
-          border-color: rgba(185, 28, 28, 0.2);
-          color: var(--accent-red);
-        }
-
-        .btn-stamp.btn-red-ink:hover {
-          background-color: #fecaca;
-          border-color: rgba(185, 28, 28, 0.4);
-        }
-
-        /* --- Área de Diálogo Principal --- */
-        .dossier-paper {
-          width: 70%;
-          background-color: #ffffff;
-          display: flex;
-          flex-direction: column;
-          padding: 40px 45px 30px 45px;
-        }
-
-        .paper-header {
-          border-bottom: 1px solid var(--panel-border);
-          padding-bottom: 20px;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-        }
-
-        .paper-title h1 {
-          font-family: var(--font-sans);
-          font-size: 1.15rem;
-          font-weight: 600;
-          color: var(--text-primary);
-        }
-
-        .paper-title .caption {
-          font-family: var(--font-sans);
-          font-size: 0.7rem;
-          color: var(--text-secondary);
-          margin-top: 4px;
-          letter-spacing: 0.3px;
-        }
-
-        /* Status Conexão */
-        .bureau-status {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          font-family: var(--font-sans);
-          font-size: 0.7rem;
-          font-weight: 600;
-          text-transform: uppercase;
-          letter-spacing: 0.5px;
+        body.light-theme .connection-status {
+            background-color: rgba(255, 255, 255, 0.5);
         }
 
         .status-dot {
-          width: 6px;
-          height: 6px;
-          border-radius: 50%;
-          background-color: var(--accent-red);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #64748b; /* Cinza por padrão (Pronto/Inativo) */
+            transition: var(--transition-luxury);
         }
 
-        #connection-status {
-          color: var(--text-secondary);
+        .connected {
+            border-color: rgba(197, 168, 128, 0.3);
+            background-color: rgba(197, 168, 128, 0.05);
+            color: var(--gold-accent);
         }
 
-        .status-online .status-dot {
-          background-color: #059669;
-          box-shadow: 0 0 6px rgba(5, 150, 105, 0.4);
-        }
-        .status-online #connection-status { color: #059669; }
-
-        .status-pending .status-dot { background-color: #d97706; }
-        .status-pending #connection-status { color: #d97706; }
-
-        .status-offline .status-dot { background-color: var(--accent-red); }
-        .status-offline #connection-status { color: var(--accent-red); }
-
-        /* --- Fluxo de Transcrição --- */
-        .transcript-sheet {
-          flex-grow: 1;
-          overflow-y: auto;
-          padding: 30px 0;
-          display: flex;
-          flex-direction: column;
-          gap: 24px;
+        .connected .status-dot {
+            background-color: var(--gold-accent);
+            box-shadow: 0 0 12px var(--gold-accent);
         }
 
-        .message {
-          font-family: var(--font-mono);
-          font-size: 0.85rem;
-          line-height: 1.6;
-          color: var(--text-primary);
-          max-width: 90%;
+        /* --- Container Principal --- */
+        main.wrapper {
+            flex-grow: 1;
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
         }
 
-        /* --- CORREÇÃO DE QUEBRA DE LINHA NO NEGRITO --- */
-        
-        /* 1. Regra para o cabeçalho/remetente (deve ser em bloco no topo da mensagem) */
-        .message > strong {
-          display: block !important;
-          font-family: var(--font-sans);
-          font-size: 0.7rem;
-          margin-bottom: 6px;
-          letter-spacing: 0.5px;
-          text-transform: uppercase;
-          color: var(--accent-red) !important;
+        /* --- Hero Section --- */
+        .hero-section {
+            animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 40px;
         }
 
-        /* Override específico do cabeçalho do usuário */
-        .user-message > strong {
-          color: var(--accent-blue) !important;
+        .hero-section h2 {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 1.1;
         }
 
-        /* 2. Regra para os negritos de texto (Markdown) para mantê-los estritamente na linha */
-        .message span strong,
-        .message p strong,
-        .message strong:not(.message > strong) {
-          display: inline !important;
-          color: var(--accent-red) !important;
-          font-weight: 700;
-          font-family: inherit; /* Mantém a fonte mono do texto */
-          font-size: inherit;
-          text-transform: none;
-          letter-spacing: inherit;
+        .hero-section h2 em {
+            color: var(--gold-accent);
+            font-style: italic;
         }
 
-        .user-message {
-          align-self: flex-end;
-          text-align: right;
-          border-right: 1.5px solid rgba(37, 99, 235, 0.3);
-          padding-right: 16px;
+        .hero-section p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-top: 15px;
+            max-width: 700px;
+            font-weight: 300;
+            line-height: 1.7;
         }
 
-        .bot-message {
-          align-self: flex-start;
-          border-left: 1.5px solid var(--panel-border);
-          padding-left: 16px;
+        /* --- TELA 1: HUB COM SESSÕES DE BOTS --- */
+        #hub-view {
+            display: flex;
+            flex-direction: column;
+            gap: 80px;
+            animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .status-message {
-          align-self: center;
-          font-family: var(--font-sans);
-          font-size: 0.68rem;
-          color: var(--text-secondary);
-          text-align: center;
-          width: 85%;
-          padding: 10px 0;
-          border-top: 1px solid var(--panel-border);
-          border-bottom: 1px solid var(--panel-border);
-          text-transform: uppercase;
-          letter-spacing: 0.8px;
+        .session-area {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
         }
 
-        .status-message strong {
-          display: inline !important;
-          color: var(--text-secondary) !important;
-          margin-right: 4px;
+        .session-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
         }
 
-        .error-text {
-          color: var(--accent-red) !important;
+        .session-header h2 {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            white-space: nowrap;
         }
 
-        .error-text strong {
-          color: var(--accent-red) !important;
+        .session-header .line-separator {
+            flex-grow: 1;
+            height: 1px;
+            background: linear-gradient(to right, var(--border-color), transparent);
         }
 
-        /* --- Entrada de Mensagens --- */
-        .typing-deck {
-          border-top: 1px solid var(--panel-border);
-          padding-top: 20px;
+        /* Grid de Exatamente 5 Cards por Linha */
+        .bots-grid-five {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 20px;
         }
 
-        .typewriter-key-row {
-          display: flex;
-          align-items: center;
-          background-color: #faf9f6;
-          border: 1px solid var(--panel-border);
-          border-radius: 6px;
-          padding: 6px 16px;
-          transition: all 0.2s ease;
+        .bot-card-premium {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 28px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 230px;
+            transition: var(--transition-luxury);
+            position: relative;
         }
 
-        .typewriter-key-row:focus-within {
-          border-color: #cbd5e1;
-          background-color: #ffffff;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        .bot-card-premium:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-hover);
+            background-color: rgba(18, 24, 36, 0.9);
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.6);
         }
 
-        #message-input {
-          flex-grow: 1;
-          background-color: transparent;
-          color: var(--text-primary);
-          border: none;
-          padding: 10px 0;
-          font-size: 0.88rem;
-          font-family: var(--font-sans);
+        body.light-theme .bot-card-premium:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.08);
         }
 
-        #message-input:focus {
-          outline: none;
+        .card-top .bot-index {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--gold-accent);
+            display: block;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
         }
 
-        #message-input:disabled {
-          cursor: not-allowed;
-          opacity: 0.4;
+        .card-top h3 {
+            font-family: var(--font-sans);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.3;
         }
 
-        #send-button {
-          background-color: transparent;
-          color: var(--text-secondary);
-          border: none;
-          cursor: pointer;
-          transition: color 0.2s ease;
-          padding: 6px;
-          display: flex;
-          align-items: center;
+        .bot-card-premium p {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-top: 10px;
+            font-weight: 300;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
-        #send-button:hover:not(:disabled) {
-          color: var(--text-primary);
+        /* ========================================================== */
+        /* --- TELA 2: AMBIENTE DE CHAT SPLIT-PANEL --- */
+        /* ========================================================== */
+        #chat-view {
+            display: none; 
+            flex-direction: row;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            height: 75vh;
+            max-height: 850px;
+            overflow: hidden;
+            box-shadow: var(--shadow-premium);
+            animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        #send-button:disabled {
-          cursor: not-allowed;
-          opacity: 0.2;
+        /* Painel Lateral Esquerdo (Sidebar Refinada) */
+        .chat-sidebar {
+            width: 320px;
+            min-width: 320px;
+            background-color: rgba(11, 15, 25, 0.7);
+            border-right: 1px solid var(--border-color);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: var(--transition-luxury);
         }
 
-        .message span p {
-          margin-bottom: 8px;
+        body.light-theme .chat-sidebar {
+            background-color: rgba(250, 249, 246, 0.7);
         }
 
-        .message span p:last-child {
-          margin-bottom: 0;
+        .sidebar-meta-block {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
         }
 
-        .message span em {
-          font-style: italic;
-          color: var(--text-secondary);
+        .sidebar-meta-block .bot-category {
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-color, var(--gold-accent));
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+            background-color: rgba(197, 168, 128, 0.08);
+            align-self: flex-start;
         }
 
-        /* Botões de Escolha Rápidas */
-        .choice-row {
-          display: flex;
-          gap: 12px;
-          margin-top: 16px;
-          justify-content: flex-start;
-          width: 100%;
+        .sidebar-meta-block h2 {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 1.2;
+            border-bottom: 1px solid rgba(197, 168, 128, 0.15);
+            padding-bottom: 16px;
         }
 
-        .choice-btn {
-          flex: 1;
-          max-width: 220px;
-          font-family: var(--font-sans);
-          font-size: 0.72rem;
-          font-weight: 600;
-          padding: 10px;
-          text-align: center;
-          border: 1px solid rgba(185, 28, 28, 0.2);
-          background-color: var(--accent-red-dim);
-          color: var(--accent-red);
-          border-radius: 6px;
-          transition: all 0.2s ease;
+        .sidebar-meta-block p.bot-description {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-weight: 300;
         }
 
-        .choice-btn:hover {
-          background-color: #fee2e2;
-          border-color: var(--accent-red);
-          cursor: pointer;
+        /* Botões de Ações Verticais na Sidebar */
+        .sidebar-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border-top: 1px solid rgba(197, 168, 128, 0.15);
+            padding-top: 24px;
         }
 
-        /* Scrollbar Personalizada */
-        .transcript-sheet::-webkit-scrollbar {
-          width: 4px;
+        .sidebar-btn {
+            width: 100%;
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 14px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition-luxury);
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
         }
 
-        .transcript-sheet::-webkit-scrollbar-track {
-          background: transparent;
+        .sidebar-btn:hover:not(:disabled) {
+            color: var(--text-primary);
+            border-color: var(--gold-accent);
+            background-color: rgba(197, 168, 128, 0.05);
+            transform: translateY(-2px);
         }
 
-        .transcript-sheet::-webkit-scrollbar-thumb {
-          background: #e2ded5;
-          border-radius: 2px;
+        .sidebar-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
-        .transcript-sheet::-webkit-scrollbar-thumb:hover {
-          background: var(--accent-red);
+        .sidebar-btn.btn-back {
+            border-color: var(--gold-accent);
+            color: var(--text-primary);
+        }
+
+        .sidebar-btn.btn-danger:hover:not(:disabled) {
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.4);
+            background-color: rgba(239, 68, 68, 0.05);
+        }
+
+        /* Painel Principal de Conversação (Lado Direito) */
+        .chat-main-panel {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #0d121f;
+            transition: var(--transition-luxury);
+        }
+
+        body.light-theme .chat-main-panel {
+            background-color: #fcfbf9;
+        }
+
+        /* Transcript Container */
+        .transcript-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 50px 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .chat-message {
+            max-width: 75%;
+            line-height: 1.8;
+            font-size: 0.92rem;
+            animation: messageFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .chat-message.bot {
+            align-self: flex-start;
+            color: var(--text-primary);
+            border-left: 2px solid var(--accent-color, var(--gold-accent));
+            padding-left: 24px;
+        }
+
+        .chat-message.user {
+            align-self: flex-end;
+            text-align: right;
+            border-right: 2px solid var(--text-primary);
+            padding-right: 24px;
+        }
+
+        .chat-message .sender {
+            display: block;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--accent-color, var(--gold-accent));
+        }
+
+        .chat-message.user .sender {
+            color: var(--text-secondary);
+        }
+
+        .chat-message .text-content {
+            font-family: var(--font-sans);
+            font-weight: 300;
+        }
+
+        /* Detetive retro */
+        .theme-detetive .text-content {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+        }
+
+        .text-content p {
+            margin-bottom: 12px;
+        }
+        .text-content p:last-child {
+            margin-bottom: 0;
+        }
+        .text-content strong {
+            font-weight: 600;
+            color: var(--accent-color, var(--gold-accent));
+        }
+
+        /* Blocos de Código */
+        pre {
+            background-color: rgba(11, 15, 25, 0.8);
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 12px 0;
+            text-align: left;
+        }
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: #f4f2ee;
+        }
+
+        /* Balão de Digitação "Thinking" do Polaris */
+        .typing-indicator {
+            align-self: flex-start;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 16px 24px;
+            background-color: rgba(18, 24, 36, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            animation: messageFadeIn 0.3s ease forwards;
+        }
+
+        body.light-theme .typing-indicator {
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .typing-indicator span {
+            width: 6px;
+            height: 6px;
+            background-color: var(--gold-accent);
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulseDots 1.4s infinite ease-in-out both;
+        }
+
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes pulseDots {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.4; }
+            40% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Entrada de Mensagens */
+        .chat-input-area {
+            padding: 30px 60px 40px 60px;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            transition: var(--transition-luxury);
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            border-radius: 40px;
+            padding: 8px 10px 8px 28px;
+            background-color: rgba(11, 15, 25, 0.4);
+            transition: var(--transition-luxury);
+        }
+
+        body.light-theme .input-wrapper {
+            background-color: #faf9f6;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: var(--accent-color, var(--gold-accent));
+            background-color: rgba(11, 15, 25, 0.8);
+            box-shadow: 0 0 0 4px var(--accent-glow, rgba(197, 168, 128, 0.1));
+        }
+
+        body.light-theme .input-wrapper:focus-within {
+            background-color: #ffffff;
+        }
+
+        #user-input {
+            flex-grow: 1;
+            border: none;
+            background-color: transparent;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            padding: 10px 0;
+            font-family: var(--font-sans);
+        }
+
+        #user-input:focus {
+            outline: none;
+        }
+
+        #user-input:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .send-btn {
+            background-color: var(--accent-color, var(--gold-accent));
+            color: #0b0f19;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-luxury);
+        }
+
+        body.light-theme .send-btn {
+            color: #ffffff;
+        }
+
+        .send-btn:hover:not(:disabled) {
+            background-color: var(--text-primary);
+            transform: scale(1.05);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* --- RESPONSIVIDADE PARA GRIDS DE CARDS --- */
+        @media (max-width: 1400px) {
+            .bots-grid-five {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 1100px) {
+            .bots-grid-five {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 860px) {
+            #chat-view {
+                flex-direction: column;
+                height: 85vh;
+            }
+            .chat-sidebar {
+                width: 100%;
+                min-width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                padding: 24px;
+                gap: 20px;
+            }
+            .sidebar-controls {
+                flex-direction: row;
+                flex-wrap: wrap;
+                border-top: none;
+                padding-top: 0;
+            }
+            .sidebar-btn {
+                flex: 1;
+                padding: 10px;
+            }
+            .bots-grid-five {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            header.polaris-header, main.wrapper, .transcript-container, .chat-input-area {
+                padding: 20px;
+            }
+        }
+        @media (max-width: 550px) {
+            .bots-grid-five {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+            }
+        }
+
+        /* --- ANIMAÇÕES --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes messageFadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
-    <div class="case-folder-wrapper">
+
+    <header class="polaris-header">
+        <div class="brand-logo" onclick="voltarParaHub()">
+            <h1>Polaris<span class="gold-dot">.</span></h1>
+            <span class="tagline">Inteligência Conversacional</span>
+        </div>
+        <div class="header-actions">
+            <!-- Botão de Alternância de Cores/Temas com ícone Lucide -->
+            <button class="theme-toggle-btn" onclick="alternarTema()" aria-label="Alternar Tema">
+                <i id="theme-icon" data-lucide="sun"></i>
+            </button>
+            <div class="connection-status" id="header-status">
+                <span class="status-dot"></span>
+                <span id="status-text">Pronto</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrapper">
         
-        <!-- Lado Esquerdo: Navegação de Inquérito -->
-        <aside class="folder-cover">
-            <div class="folder-title-block">
-                <span class="ink-stamp">SISTEMA RESTRITO</span>
-                <h2>ARQUIVOS CRIMINAIS</h2>
-            </div>
+        <!-- Hero Header -->
+        <section class="hero-section" id="hero-header">
+            <h2>As Constelações de <em>Conhecimento</em></h2>
+            <p>Selecione um dos arquivos de simulação abaixo. Cada chatbot foi projetado sob diretrizes estruturais rígidas para simular experiências lógicas, científicas e analíticas.</p>
+        </section>
 
-            <!-- Moldura Retrato -->
-            <div class="mugshot-container">
-                <div class="mugshot-photo"></div>
-                <div class="mugshot-id">MUGSHOT // ID: 884-21</div>
-            </div>
+        <!-- ========================================== -->
+        <!-- TELA 1: HUB COM SESSÕES DE BOTS -->
+        <!-- ========================================== -->
+        <section id="hub-view">
+            <!-- As sessões serão renderizadas de forma dinâmica pelo JS -->
+        </section>
 
-            <!-- Atributos -->
-            <div class="bureaucratic-fields">
-                <div class="bureau-row">
-                    SITUAÇÃO: <span style="color: var(--accent-red)">EM INVESTIGAÇÃO</span>
+        <!-- ========================================== -->
+        <!-- TELA 2: AMBIENTE DE CHAT ATIVO (SPLIT PANEL) -->
+        <!-- ========================================== -->
+        <section id="chat-view">
+            
+            <!-- Painel Lateral Esquerdo (Sidebar de Informações e Controle) -->
+            <aside class="chat-sidebar">
+                <div class="sidebar-meta-block">
+                    <span class="bot-category" id="active-bot-category">Categoria</span>
+                    <h2 id="active-bot-title">Nome do Assistente</h2>
+                    <p class="bot-description" id="active-bot-desc">Descrição do escopo de funcionamento e diretrizes operacionais do assistente ativo.</p>
                 </div>
-                <div class="bureau-row">
-                    DIVISÃO: <span>HOMICÍDIOS E INQUÉRITOS</span>
-                </div>
-                <div class="bureau-row">
-                    CLASSIFICAÇÃO: <span>SIGILOSO</span>
-                </div>
-            </div>
-
-            <!-- Ações -->
-            <div class="action-container">
-                <button id="iniciarBtn" class="btn-stamp">Abrir Prontuário</button>
-                <button id="limparBtn" class="btn-stamp">Limpar Relatório</button>
-                <button id="encerrarBtn" class="btn-stamp btn-red-ink">Arquivar Caso</button>
-            </div>
-        </aside>
-
-        <!-- Lado Direito: Tela de Transcrições -->
-        <main class="dossier-paper">
-            <header class="paper-header">
-                <div class="paper-title">
-                    <h1>RECONSTITUIÇÃO DOS FATOS</h1>
-                    <div class="caption">Análise contínua das declarações coletadas</div>
-                </div>
-                <div class="bureau-status status-offline">
-                    <span class="status-dot"></span>
-                    <span id="connection-status">Sessão Bloqueada</span>
-                </div>
-            </header>
-
-            <!-- Registros das Mensagens -->
-            <div id="chat-box" class="transcript-sheet">
-                <!-- Inseridos via Javascript -->
-            </div>
-
-            <!-- Caixa de Digitação -->
-            <footer class="typing-deck">
-                <div class="typewriter-key-row">
-                    <input type="text" id="message-input" placeholder="Aguardando liberação do prontuário ou seleção..." disabled>
-                    <button id="send-button" aria-label="Enviar comando" disabled>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                
+                <div class="sidebar-controls">
+                    <button class="sidebar-btn btn-back" id="btn-voltar" onclick="voltarParaHub()">
+                        <i data-lucide="arrow-left" style="width: 14px;"></i> Voltar ao Hub
+                    </button>
+                    <button class="sidebar-btn" id="btn-limpar" onclick="limparConversa()">
+                        <i data-lucide="refresh-cw" style="width: 14px;"></i> Limpar
+                    </button>
+                    <button class="sidebar-btn btn-danger" id="btn-encerrar" onclick="encerrarConversa()">
+                        <i data-lucide="power" style="width: 14px;"></i> Encerrar
                     </button>
                 </div>
-            </footer>
-        </main>
-    </div>
+            </aside>
 
-    <!-- Bibliotecas e Javascript de Integração -->
+            <!-- Painel Principal de Conversação (Lado Direito) -->
+            <div class="chat-main-panel">
+                <!-- Transcript de Conversa -->
+                <div class="transcript-container" id="transcript-box">
+                    <!-- Preenchido via Socket.io -->
+                </div>
+
+                <!-- Entrada de Mensagens -->
+                <footer class="chat-input-area">
+                    <div class="input-wrapper">
+                        <input type="text" id="user-input" placeholder="Escreva uma instrução ou mensagem..." autocomplete="off">
+                        <button class="send-btn" id="btn-enviar" aria-label="Enviar Mensagem">
+                            <i data-lucide="send" style="width: 16px; height: 16px;"></i>
+                        </button>
+                    </div>
+                </footer>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Bibliotecas de Renderização, Conexão e Ícones -->
     <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Lucide Icons oficial para carregar ícones sofisticados e modernos do repositório público -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
     <script>
-        const URL_BACKEND = 'https://dossie-back-end.onrender.com';
+        const BACKEND_URL = "https://dossie-back-end.onrender.com";
 
-        document.addEventListener('DOMContentLoaded', () => {
-            let socket = null;
-            let userSessionId = localStorage.getItem('crime_session_id') || null;
-            let caseChosen = false; 
-
-            const chatBox = document.getElementById('chat-box');
-            const messageInput = document.getElementById('message-input');
-            const sendButton = document.getElementById('send-button');
-            const connectionStatus = document.getElementById('connection-status');
-            const connectionBlock = document.querySelector('.bureau-status');
-            const iniciarBtn = document.getElementById('iniciarBtn');
-            const encerrarBtn = document.getElementById('encerrarBtn');
-            const limparBtn = document.getElementById('limparBtn');
-
-            // Transcreve a saída Markdown de forma segura
-            function parseMarkdown(text) {
-                try {
-                    if (typeof marked !== 'undefined') {
-                        return typeof marked.parse === 'function' ? marked.parse(text) : marked(text);
-                    }
-                } catch (e) {
-                    console.error("Erro ao converter Markdown:", e);
-                }
-                return text;
-            }
-
-            // Escreve os registros na mesa de relatórios
-            function addMessageToChat(sender, text, type = 'normal') {
-                const messageElement = document.createElement('div');
-                messageElement.classList.add('message');
-
-                if (sender.toLowerCase() === 'user') {
-                    messageElement.classList.add('user-message');
-                    sender = 'Detetive (Nota Manual)';
-                } else if (sender.toLowerCase() === 'bot') {
-                    messageElement.classList.add('bot-message');
-                    sender = 'Transcrição Datilografada';
-                } else {
-                    messageElement.classList.add('status-message');
-                }
-
-                if (type === 'error') {
-                    messageElement.classList.add('error-text');
-                    sender = 'REGISTRO DE FALHA // SISTEMA';
-                } else if (type === 'status') {
-                    messageElement.classList.add('status-message');
-                    sender = 'Registro de Entrada';
-                }
-
-                const senderSpan = document.createElement('strong');
-                senderSpan.textContent = sender.toUpperCase();
-                messageElement.appendChild(senderSpan);
-
-                const textSpan = document.createElement('span');
-                
-                if (type === 'normal') {
-                    textSpan.innerHTML = parseMarkdown(text);
-                } else {
-                    textSpan.textContent = text;
-                }
-                
-                messageElement.appendChild(textSpan);
-
-                // Injeta os botões de escolha caso seja a mensagem de boas-vindas inicial do bot
-                if (sender.toLowerCase() === 'transcrição datilografada' && !caseChosen) {
-                    const choiceRow = document.createElement('div');
-                    choiceRow.className = 'choice-row';
-
-                    const btnReal = document.createElement('button');
-                    btnReal.className = 'choice-btn';
-                    btnReal.innerHTML = '📁 Caso Real Histórico';
-                    btnReal.onclick = () => selectCaseOption('Quero investigar um caso real histórico');
-
-                    const btnFicticio = document.createElement('button');
-                    btnFicticio.className = 'choice-btn';
-                    btnFicticio.innerHTML = '🎲 Caso Fictício';
-                    btnFicticio.onclick = () => selectCaseOption('Quero criar um novo caso fictício aleatório');
-
-                    choiceRow.appendChild(btnReal);
-                    choiceRow.appendChild(btnFicticio);
-                    messageElement.appendChild(choiceRow);
-                }
-
-                chatBox.appendChild(messageElement);
-                chatBox.scrollTop = chatBox.scrollHeight;
-            }
-
-            // Ativa ou desativa a digitação de forma rígida
-            function setChatEnabled(enabled) {
-                if (enabled && caseChosen) {
-                    messageInput.disabled = false;
-                    sendButton.disabled = false;
-                    messageInput.placeholder = "Escreva uma instrução ou pergunta ao suspeito...";
-                } else {
-                    messageInput.disabled = true;
-                    sendButton.disabled = true;
-                    if (!caseChosen && socket && socket.connected) {
-                        messageInput.placeholder = "Escolha um dos métodos de inquérito acima...";
-                    } else {
-                        messageInput.placeholder = "Aguardando liberação do prontuário...";
-                    }
-                }
-            }
-
-            // Envia a opção do usuário ao clicar em um dos botões
-            function selectCaseOption(optionText) {
-                caseChosen = true;
-                setChatEnabled(true);
-
-                // Desativa os botões após a escolha para impedir duplo clique
-                const choiceRows = document.querySelectorAll('.choice-row');
-                choiceRows.forEach(row => row.remove());
-
-                addMessageToChat('user', optionText);
-
-                if (socket && socket.connected) {
-                    socket.emit('enviar_mensagem', { 
-                        mensagem: optionText,
-                        session_id: userSessionId
-                    });
-                }
-            }
-
-            // Inicialização do prontuário (bloqueado)
-            setChatEnabled(false);
-            connectionStatus.textContent = 'Sessão Bloqueada';
-            connectionBlock.className = 'bureau-status status-offline';
-            addMessageToChat('SISTEMA', 'Selecione "Abrir Prontuário" no menu esquerdo para iniciar.', 'status');
-
-            function iniciarConversa() {
-                if (socket && socket.connected) return;
-
-                connectionStatus.textContent = 'Acessando Banco...';
-                connectionBlock.className = 'bureau-status status-pending';
-
-                socket = io(URL_BACKEND, {
-                    transports: ['polling', 'websocket'],
-                    upgrade: true,
-                    reconnectionAttempts: 15,
-                    timeout: 45000 
-                });
-
-                socket.on('connect', () => {
-                    console.log('Painel de investigações estabelecido. ID:', socket.id);
-                    connectionStatus.textContent = 'Canal Aberto';
-                    connectionBlock.className = 'bureau-status status-online';
-                    
-                    // Remove avisos anteriores
-                    const avisos = chatBox.querySelectorAll('.status-message');
-                    avisos.forEach(aviso => {
-                        if (aviso.textContent.includes('Acesso franqueado') || aviso.textContent.includes('Selecione "Abrir Prontuário"')) {
-                            aviso.remove();
-                        }
-                    });
-
-                    addMessageToChat('SISTEMA', 'Canal estabelecido. Prontuário disponível para visualização.', 'status');
-                    setChatEnabled(false); // Mantém bloqueado até a IA responder com as opções
-                });
-
-                socket.on('disconnect', () => {
-                    connectionStatus.textContent = 'Canal Fechado';
-                    connectionBlock.className = 'bureau-status status-offline';
-                    addMessageToChat('SISTEMA', 'Conexão encerrada com a central de segurança.', 'status');
-                    setChatEnabled(false);
-                });
-
-                socket.on('status_conexao', (data) => {
-                    if (data.session_id) {
-                        userSessionId = data.session_id;
-                        localStorage.setItem('crime_session_id', userSessionId);
-                    }
-                });
-
-                socket.on('nova_mensagem', (data) => {
-                    addMessageToChat(data.remetente, data.texto);
-                });
-
-                socket.on('erro', (data) => {
-                    addMessageToChat('ALERTA', data.erro, 'error');
-                });
-
-                socket.on('connect_error', (error) => {
-                    console.warn('Informativo de conexão (Socket.IO):', error.message);
-                    if (!socket.connected) {
-                        connectionStatus.textContent = 'Aguardando Servidor';
-                        connectionBlock.className = 'bureau-status status-pending';
-                    }
-                });
-            }
-
-            function encerrarConversa() {
-                if (socket && socket.connected) {
-                    socket.disconnect();
-                    setChatEnabled(false);
-                    addMessageToChat('SISTEMA', 'Inquérito arquivado e trancado.', 'status');
-                }
-            }
-
-            function limparTela() {
-                chatBox.innerHTML = '';
-                caseChosen = false;
-                localStorage.removeItem('crime_session_id');
-                userSessionId = null;
-                addMessageToChat('SISTEMA', 'Terminal de inquérito limpo.', 'status');
-                setChatEnabled(false);
-            }
-
-            function sendMessageToServer() {
-                const messageText = messageInput.value.trim();
-                if (messageText === '' || !caseChosen) return;
-
-                if (socket && socket.connected) {
-                    addMessageToChat('user', messageText);
-                    socket.emit('enviar_mensagem', { 
-                        mensagem: messageText,
-                        session_id: userSessionId
-                    });
-                    messageInput.value = '';
-                    messageInput.focus();
-                } else {
-                    addMessageToChat('ALERTA', 'Sem canal de transmissão com os arquivos policiais.', 'error');
-                }
-            }
-
-            iniciarBtn.addEventListener('click', iniciarConversa);
-            encerrarBtn.addEventListener('click', encerrarConversa);
-            limparBtn.addEventListener('click', limparTela);
-            sendButton.addEventListener('click', sendMessageToServer);
-
-            messageInput.addEventListener('keypress', (event) => {
-                if (event.key === 'Enter') {
-                    sendMessageToServer();
-                }
+        // Configurações do Markdown Renderer
+        if (typeof marked !== 'undefined') {
+            marked.setOptions({
+                breaks: true,
+                gfm: true
             });
+        }
+
+        // Mapeamento Cromático por Categoria (Polaris Aura e Mudança de Cores)
+        const CATEGORIAS_CONFIG = {
+            "humanas": {
+                label: "Humanas e Sociedade",
+                accent: "#e05a47", /* Terracotta */
+                glow: "rgba(224, 90, 71, 0.1)",
+                aura: "radial-gradient(circle at 50% -20%, rgba(224, 90, 71, 0.15), transparent 75%)"
+            },
+            "logica": {
+                label: "Lógica e Pensamento Crítico",
+                accent: "#3b9a6b", /* Esmeralda */
+                glow: "rgba(59, 154, 107, 0.1)",
+                aura: "radial-gradient(circle at 50% -20%, rgba(59, 154, 107, 0.15), transparent 75%)"
+            },
+            "ciencias": {
+                label: "Ciências e Exatas",
+                accent: "#4d79ff", /* Safira */
+                glow: "rgba(77, 121, 255, 0.1)",
+                aura: "radial-gradient(circle at 50% -20%, rgba(77, 121, 255, 0.15), transparent 75%)"
+            },
+            "carreira": {
+                label: "Carreira e Tecnologia",
+                accent: "#a855f7", /* Ametista */
+                glow: "rgba(168, 85, 247, 0.1)",
+                aura: "radial-gradient(circle at 50% -20%, rgba(168, 85, 247, 0.15), transparent 75%)"
+            },
+            "comunicacao": {
+                label: "Comunicação e Produtividade",
+                accent: "#d97706", /* Ouro Âmbar */
+                glow: "rgba(217, 119, 6, 0.1)",
+                aura: "radial-gradient(circle at 50% -20%, rgba(217, 119, 6, 0.15), transparent 75%)"
+            }
+        };
+
+        // Base de Dados Completa dos 50 Bots do Polaris
+        const BOTS_DATABASE = [
+            // HUMANAS
+            { id: "crononauta", nome: "Crononauta: História Viva", desc: "Viaje no tempo e dialogue diretamente na primeira pessoa com grandes líderes do passado histórico.", cat: "humanas" },
+            { id: "critico_cultura_pop", nome: "Crítico de Cultura Pop", desc: "Análise profunda de tendências, virais de rede social e memes usando teorias sociológicas clássicas.", cat: "humanas" },
+            { id: "analista_arte", nome: "Analista de Arte e Estética", desc: "Explore o simbolismo, segredos técnicos e o contexto histórico de pinturas clássicas.", cat: "humanas" },
+            { id: "tradutor_juridiques", nome: "Tradutor de Juridiquês", desc: "Traduza termos de uso e cláusulas contratuais complexas para o português claro de forma direta.", cat: "humanas" },
+            { id: "reporter_passado", nome: "Repórter do Passado", desc: "Seja entrevistado em tempo real como se estivesse fisicamente em grandes episódios históricos.", cat: "humanas" },
+            { id: "geografo_fronteiras", nome: "Geógrafo de Fronteiras", desc: "Avalie conflitos geopolíticos à luz do relevo territorial e de recursos escassos mundiais.", cat: "humanas" },
+            { id: "antropologo_reliquias", nome: "Antropólogo de Relíquias", desc: "Análise bem-humorada de objetos comuns sob a perspectiva de cientistas do ano 4000.", cat: "humanas" },
+            { id: "mestre_mitologia", nome: "Mestre da Mitologia", desc: "Resolva seus dilemas diários amparando-se nas lendas e arquétipos de deuses gregos e astecas.", cat: "humanas" },
+            { id: "museologo_virtual", nome: "Museólogo Virtual", desc: "Curadoria de exposições de arte e instalações personalizadas de acordo com o seu humor.", cat: "humanas" },
+            { id: "julgamento_historia", nome: "Julgamento da História", desc: "Defenda grandes figuras controversas e polêmicas do passado de acusações rigorosas.", cat: "humanas" },
+
+            // LÓGICA
+            { id: "socrates", nome: "Sócrates (Maiêutica)", desc: "Exame racional e filosófico de opiniões comuns através de perguntas e argumentações lógicas.", cat: "logica" },
+            { id: "advogado_diabo", nome: "Advogado do Diabo", desc: "Coloque suas premissas e ideias sob o crivo do debatedor opositor profissional.", cat: "logica" },
+            { id: "detonador_falacias", nome: "Detonador de Falácias", desc: "Varredura de discursos em busca de trapaças, manipulações e distorções argumentativas.", cat: "logica" },
+            { id: "mestre_xadrez_textual", nome: "Xadrez Textual", desc: "Aventura estratégica de infiltração e resgate baseada em consumo lógico de peças.", cat: "logica" },
+            { id: "dilema_bonde", nome: "Dilemas de Ética", desc: "Encare experimentos éticos complexos amparado pelo Utilitarismo ou pela Deontologia.", cat: "logica" },
+            { id: "detetive", nome: "Detetive Noir", desc: "Inquéritos de mistérios policiais baseados em laudos, depoimentos de suspeitos e contradições.", cat: "logica" },
+            { id: "cacador_vies", nome: "Caçador de Viés", desc: "Varra as heurísticas enganosas que seu cérebro cria de forma automática no dia a dia.", cat: "logica" },
+            { id: "zen_filosofico", nome: "O Zen Filosófico", desc: "Descongele estresse e ansiedades profissionais unindo Estoicismo e Budismo Zen.", cat: "logica" },
+            { id: "bot_enigmatico", nome: "Sphinx (Enigmático)", desc: "Escape de labirintos de códigos e charadas decifrando enigmas e quebra-cabeças lógicos.", cat: "logica" },
+            { id: "simulador_teoria_jogos", nome: "Teoria dos Jogos", desc: "Cálculo tático de lucros e payoffs de mercado baseados no Dilema do Prisioneiro.", cat: "logica" },
+
+            // CIÊNCIAS
+            { id: "simulador_apocalipse", nome: "Suporte da Colônia", desc: "Problemas de física mecânica e química industrial para manter sistemas críticos vivos.", cat: "ciencias" },
+            { id: "detetive_patentes", nome: "Examinador de Patentes", desc: "Auditoria de patentes inovadoras sob o rigor estrito das leis de física termodinâmica.", cat: "ciencias" },
+            { id: "chef_quimico", nome: "Chef Químico", desc: "Entenda o preparo e a conservação dos alimentos pelas reações químicas ocorridas na cozinha.", cat: "ciencias" },
+            { id: "guia_intergalactico", nome: "Navegação Astrofísica", desc: "Aproximação de sensores e dilatação temporal na órbita de buracos negros reais.", cat: "ciencias" },
+            { id: "medico_plantao", nome: "Médico de Plantão", desc: "Exame de sintomas e interpretação de gasometrias para diagnosticar e tratar pacientes.", cat: "ciencias" },
+            { id: "senhor_probabilidades", nome: "Estatística Prática", desc: "Teoria estocástica e combinatória aplicada no cálculo real de riscos e seguros de vida.", cat: "ciencias" },
+            { id: "eco_engenheiro", nome: "Eco-Engenheiro", desc: "Planejamento e controle de saneamento de CO2 de metrópoles ecológicas inteligentes.", cat: "ciencias" },
+            { id: "viajante_microscopico", nome: "Navegação Celular", desc: "Miniaturize-se e pilote por dentro da corrente sanguínea combatendo vírus invasores.", cat: "ciencias" },
+            { id: "arquiteto_pontes", nome: "Cálculo de Estruturas", desc: "Física mecânica, esforços de cisalhamento e tensões na construção civil de pontes.", cat: "ciencias" },
+            { id: "tabela_periodica", nome: "Mestre dos Elementos", desc: "Aprenda reações de oxirredução e estequiometria personificando os átomos em combates de valência.", cat: "ciencias" },
+
+            // CARREIRA
+            { id: "programador_bugado", nome: "Programador Sênior", desc: "Localize race conditions, vazamentos de memória e erros em sistemas críticos de produção.", cat: "carreira" },
+            { id: "conselheiro_futuro", nome: "Conselheiro de Carreira", desc: "Identifique novas competências profissionais visando as transições tecnológicas de 2035.", cat: "carreira" },
+            { id: "curador_financas_pop", nome: "Finanças com Cultura Pop", desc: "Mecânicas de inflação, juros e CDI explicados por meio de referências nerds.", cat: "carreira" },
+            { id: "entrevista_emprego", nome: "Recrutador Global", desc: "Simulação de exames comportamentais e entrevistas de emprego sob o método STAR.", cat: "carreira" },
+            { id: "ideador_startups", nome: "Mentor de Pitchs", desc: "Avalie métricas de novos negócios de SaaS analisando barreiras de entrada e tração.", cat: "carreira" },
+            { id: "prompt_engineer", nome: "Engenharia de Prompt", desc: "Refine comandos aplicando Chain-of-Thought e restrições de formatação de forma profissional.", cat: "carreira" },
+            { id: "hacker_etico", nome: "Pentester Corporativo", desc: "Logs de contenção de incidentes de SQL Injection e Cross-Site Scripting nas empresas.", cat: "carreira" },
+            { id: "mestre_dados", nome: "Modelagem de BI", desc: "Aprenda SQL avançado, fórmulas complexas de planilhas e higienizações de tabelas.", cat: "carreira" },
+            { id: "lobo_wall_street", nome: "Lobo de Wall Street", desc: "Simule análises fundamentalistas e gerencie portfólios sob flutuações macroeconômicas.", cat: "carreira" },
+            { id: "gestor_crise_pr", nome: "Gestor de Escândalos", desc: "Mitigue danos de imagem de marcas redigindo pronunciamentos oficiais e notas públicas.", cat: "carreira" },
+
+            // COMUNICAÇÃO
+            { id: "poliglota_amnesico", nome: "Oliver (Turista)", desc: "Treine a fala informal de rua em diversos idiomas de prática de forma descontraída.", cat: "comunicacao" },
+            { id: "coach_escrita", nome: "Treinador de Escrita", desc: "Destrave contos e romances aplicando técnicas estéticas de subtexto e narrativa.", cat: "comunicacao" },
+            { id: "estudo_reverso", nome: "Toby (Aluno Atento)", desc: "Garante a fixação de temas acadêmicos ensinando-os para um estudante curioso.", cat: "comunicacao" },
+            { id: "eliptico_feynman", nome: "Método Feynman", desc: "Compreenda teorias abstratas simplificadas de níveis infantis a PhDs especialistas.", cat: "comunicacao" },
+            { id: "mapas_mentais", nome: "Mestre dos Mapas", desc: "Converta longos textos e PDFs de estudo em hierarquias textuais fáceis de reter.", cat: "comunicacao" },
+            { id: "destruidor_procrastinacao", nome: "Xerife do Foco", desc: "Divida tarefas longas em micrometas de 15 minutos de ação operacional.", cat: "comunicacao" },
+            { id: "orador_palco", nome: "Orquestração de Palco", desc: "Técnicas de entonação vocal, pausas de impacto e postura cênica para apresentações.", cat: "comunicacao" },
+            { id: "leitor_dinamico", nome: "Leitor Dinâmico", desc: "Acelere o processamento de leitura controlando a subvocalização de páginas de livros.", cat: "comunicacao" },
+            { id: "tradutor_cultural", nome: "Etiqueta Cultural", desc: "Aprenda gírias locais e regras não-verbais de conduta de negócios em diversos países.", cat: "comunicacao" },
+            { id: "designer_habitos", nome: "Designer de Hábitos", desc: "Planeje novas rotinas reduzindo o atrito do cérebro para tarefas de alta disciplina.", cat: "comunicacao" }
+        ];
+
+        let socket = null;
+        let sessionID = localStorage.getItem("polaris_session_id") || null;
+        let activeBotId = null;
+
+        // Lógica de Alternância de Tema (Dark/Light de Luxo)
+        function alternarTema() {
+            const body = document.body;
+            const themeIcon = document.getElementById("theme-icon");
+
+            if (body.classList.contains("light-theme")) {
+                body.classList.remove("light-theme");
+                themeIcon.setAttribute("data-lucide", "sun");
+            } else {
+                body.classList.add("light-theme");
+                themeIcon.setAttribute("data-lucide", "moon");
+            }
+            // Recria os ícones do Lucide para refletir a troca
+            lucide.createIcons();
+        }
+
+        // Renderiza as sessões com 5 cards por linha
+        function renderizarSessoesDoHub() {
+            const hubView = document.getElementById("hub-view");
+            hubView.innerHTML = "";
+
+            Object.keys(CATEGORIAS_CONFIG).forEach(catKey => {
+                const config = CATEGORIAS_CONFIG[catKey];
+                const areaBots = BOTS_DATABASE.filter(b => b.cat === catKey);
+
+                const sessionSection = document.createElement("section");
+                sessionSection.className = "session-area";
+
+                sessionSection.innerHTML = `
+                    <div class="session-header">
+                        <h2>${config.label}</h2>
+                        <div class="line-separator"></div>
+                    </div>
+                    <div class="bots-grid-five" id="grid-${catKey}"></div>
+                `;
+
+                hubView.appendChild(sessionSection);
+
+                const gridContainer = document.getElementById(`grid-${catKey}`);
+                
+                areaBots.forEach((bot, index) => {
+                    const card = document.createElement("div");
+                    card.className = "bot-card-premium";
+                    card.style.setProperty("--card-accent-color", config.accent);
+                    card.onclick = () => abrirChat(bot.id, bot.cat);
+
+                    const formatIndex = String(index + 1).padStart(2, '0');
+
+                    card.innerHTML = `
+                        <div class="card-top">
+                            <span class="bot-index">PROJETO ${formatIndex}</span>
+                            <h3>${bot.nome}</h3>
+                        </div>
+                        <p>${bot.desc}</p>
+                    `;
+                    gridContainer.appendChild(card);
+                });
+            });
+        }
+
+        // Executa a transição de cores suave das categorias
+        function aplicarTemaCategoria(categoria) {
+            const config = CATEGORIAS_CONFIG[categoria];
+            document.documentElement.style.setProperty('--accent-color', config.accent);
+            document.documentElement.style.setProperty('--accent-glow', config.glow);
+            document.documentElement.style.setProperty('--polaris-aura', config.aura);
+            
+            const chatView = document.getElementById("chat-view");
+            if (activeBotId === "detetive") {
+                chatView.classList.add("theme-detetive");
+            } else {
+                chatView.classList.remove("theme-detetive");
+            }
+        }
+
+        // Alterna habilitação do deck de digitação
+        function setInputsEnabled(enabled) {
+            document.getElementById("user-input").disabled = !enabled;
+            document.getElementById("btn-enviar").disabled = !enabled;
+            document.getElementById("btn-limpar").disabled = !enabled;
+            document.getElementById("btn-encerrar").disabled = !enabled;
+            
+            if (enabled) {
+                document.getElementById("user-input").placeholder = "Escreva uma instrução ou mensagem...";
+            } else {
+                document.getElementById("user-input").placeholder = "Canal inativo ou processando...";
+            }
+        }
+
+        // Controla exibição do balão de carregamento (Thinking dots)
+        function setThinkingState(isThinking) {
+            const container = document.getElementById("transcript-box");
+            const typingIndicator = document.getElementById("polaris-typing");
+
+            if (isThinking) {
+                if (!typingIndicator) {
+                    const indicator = document.createElement("div");
+                    indicator.id = "polaris-typing";
+                    indicator.className = "typing-indicator";
+                    indicator.innerHTML = "<span></span><span></span><span></span>";
+                    container.appendChild(indicator);
+                    container.scrollTop = container.scrollHeight;
+                }
+            } else {
+                if (typingIndicator) {
+                    typingIndicator.remove();
+                }
+            }
+        }
+
+        // Abre e inicializa a tela de chat imediatamente
+        function abrirChat(botId, categoria) {
+            activeBotId = botId;
+            aplicarTemaCategoria(categoria);
+
+            const botMeta = BOTS_DATABASE.find(b => b.id === botId);
+            document.getElementById("active-bot-title").textContent = botMeta.nome;
+            document.getElementById("active-bot-category").textContent = CATEGORIAS_CONFIG[categoria].label;
+            document.getElementById("active-bot-desc").textContent = botMeta.desc;
+
+            document.getElementById("transcript-box").innerHTML = "";
+
+            // Transição de tela
+            document.getElementById("hero-header").style.display = "none";
+            document.getElementById("hub-view").style.display = "none";
+            document.getElementById("chat-view").style.display = "flex";
+
+            setInputsEnabled(false);
+            conectarCanalSocket(botId);
+        }
+
+        function conectarCanalSocket(botId) {
+            // Ciclo de Vida: Encerra o Socket anterior e remove ouvintes para evitar leaks
+            if (socket) {
+                socket.removeAllListeners();
+                if (socket.connected) {
+                    socket.disconnect();
+                }
+            }
+
+            const statusText = document.getElementById("status-text");
+            const headerStatus = document.getElementById("header-status");
+
+            statusText.textContent = "Conectando...";
+            headerStatus.className = "connection-status";
+
+            socket = io(BACKEND_URL, {
+                query: {
+                    bot_id: botId,
+                    session_id: sessionID || ""
+                },
+                transports: ['polling', 'websocket'],
+                reconnectionAttempts: 5,
+                timeout: 20000
+            });
+
+            socket.on('connect', () => {
+                setInputsEnabled(true);
+            });
+
+            socket.on('status_conexao', (data) => {
+                sessionID = data.session_id;
+                localStorage.setItem("polaris_session_id", sessionID);
+                
+                statusText.textContent = `${data.nome_bot}`;
+                headerStatus.className = "connection-status connected";
+            });
+
+            socket.on('nova_mensagem', (data) => {
+                setThinkingState(false);
+                setInputsEnabled(true);
+                adicionarMensagemNaTela(data.remetente, data.texto);
+            });
+
+            socket.on('erro', (data) => {
+                setThinkingState(false);
+                setInputsEnabled(true);
+                adicionarMensagemNaTela("sistema", `Erro: ${data.erro}`, "danger");
+            });
+
+            socket.on('connect_error', (err) => {
+                statusText.textContent = "Reconectando...";
+                headerStatus.className = "connection-status";
+                setInputsEnabled(false);
+            });
+
+            socket.on('disconnect', () => {
+                statusText.textContent = "Desconectado";
+                headerStatus.className = "connection-status";
+                setInputsEnabled(false);
+            });
+        }
+
+        function adicionarMensagemNaTela(sender, text, classeCustomizada = "") {
+            const container = document.getElementById("transcript-box");
+            const messageDiv = document.createElement("div");
+            messageDiv.className = `chat-message ${sender === 'user' ? 'user' : 'bot'} ${classeCustomizada}`;
+
+            const labelAutoria = document.createElement("span");
+            labelAutoria.className = "sender";
+            labelAutoria.textContent = sender === 'user' ? "Você" : "Polaris";
+            messageDiv.appendChild(labelAutoria);
+
+            const contentSpan = document.createElement("span");
+            contentSpan.className = "text-content";
+            
+            try {
+                contentSpan.innerHTML = marked.parse(text);
+            } catch (e) {
+                contentSpan.textContent = text;
+            }
+
+            messageDiv.appendChild(contentSpan);
+            container.appendChild(messageDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function enviarMensagem() {
+            const input = document.getElementById("user-input");
+            const text = input.value.trim();
+
+            if (text === "" || !socket || !socket.connected) return;
+
+            adicionarMensagemNaTela("user", text);
+            setThinkingState(true);
+            setInputsEnabled(false);
+
+            socket.emit("enviar_mensagem", {
+                mensagem: text,
+                session_id: sessionID,
+                bot_id: activeBotId
+            });
+
+            input.value = "";
+            input.focus();
+        }
+
+        // Ações de Retorno e Resete de Estados
+        function voltarParaHub() {
+            if (socket) {
+                socket.removeAllListeners();
+                if (socket.connected) {
+                    socket.disconnect();
+                }
+            }
+            
+            // Retorna o layout para o hub
+            document.getElementById("chat-view").style.display = "none";
+            document.getElementById("hero-header").style.display = "block";
+            document.getElementById("hub-view").style.display = "flex";
+            
+            // Redefine o status de conexão no header para "Pronto" (Requisito Importante)
+            const statusText = document.getElementById("status-text");
+            const headerStatus = document.getElementById("header-status");
+            statusText.textContent = "Pronto";
+            headerStatus.className = "connection-status"; // Remove indicador ativo (.connected)
+
+            // Restaura as cores originais da página home (Ouro Champagne)
+            const isLightTheme = document.body.classList.contains("light-theme");
+            const baseAccent = isLightTheme ? "#8c7355" : "#c5a880";
+            const baseAura = isLightTheme 
+                ? "radial-gradient(circle at 50% -20%, rgba(140, 115, 85, 0.1), transparent 70%)"
+                : "radial-gradient(circle at 50% -20%, rgba(197, 168, 128, 0.15), transparent 70%)";
+
+            document.documentElement.style.setProperty('--accent-color', baseAccent);
+            document.documentElement.style.setProperty('--accent-glow', 'rgba(197, 168, 128, 0.06)');
+            document.documentElement.style.setProperty('--polaris-aura', baseAura);
+        }
+
+        function limparConversa() {
+            document.getElementById("transcript-box").innerHTML = "";
+            localStorage.removeItem("polaris_session_id");
+            sessionID = null;
+            setInputsEnabled(false);
+            conectarCanalSocket(activeBotId);
+        }
+
+        function encerrarConversa() {
+            if (socket && socket.connected) {
+                socket.disconnect();
+            }
+            document.getElementById("transcript-box").innerHTML = "";
+            adicionarMensagemNaTela("bot", "A simulação foi pausada de forma segura. Retorne ao painel de escolhas quando desejar iniciar uma nova simulação.");
+        }
+
+        // Vinculação de Eventos
+        document.getElementById("btn-enviar").addEventListener("click", enviarMensagem);
+        document.getElementById("user-input").addEventListener("keypress", (e) => {
+            if (e.key === 'Enter') enviarMensagem();
         });
+
+        // Inicialização do Ecossistema
+        window.onload = () => {
+            renderizarSessoesDoHub();
+            // Inicializa ícones do Lucide
+            lucide.createIcons();
+        };
     </script>
 </body>
 </html>
