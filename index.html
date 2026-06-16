@@ -8,6 +8,8 @@
     <!-- Google Fonts: Inter para interface moderna e Playfair Display para o toque de alta costura / editorial -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 
+    <link rel="icon" href="Icone.png">
+
     <style>
         /* --- Tema Escuro Polaris (Midnight Velvet) — Padrão --- */
         :root {
@@ -102,6 +104,15 @@
 
         .brand-logo {
             cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
         }
 
         .brand-logo h1 {
@@ -732,6 +743,7 @@
 
     <header class="polaris-header">
         <div class="brand-logo" onclick="voltarParaHub()">
+            <img src="Icone.png" alt="Polaris Logo">
             <h1>Polaris<span class="gold-dot">.</span></h1>
             <span class="tagline">Inteligência Conversacional</span>
         </div>
